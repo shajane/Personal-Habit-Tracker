@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow dashboard — check in on your daily habits, keep your streak alive and see the week at a glance." />
+  <title>Dashboard · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div data-sidebar></div>
+
+    <div class="app-main">
+      <div class="page">
+        <!-- greeting -->
+        <header class="topbar">
+          <div>
+            <p class="hello" id="greeting">Good morning,</p>
+            <h1 class="hello-name">
+              <span id="hero-name">Mary</span>
+              <a class="pill pill--pro" href="settings.html" title="Your plan">PRO</a>
+            </h1>
+          </div>
+          <div class="topbar-actions">
+            <a class="icon-btn topbar-badges" href="badges.html" aria-label="Streak badges" title="Badges"><span data-icon="trophy" data-size="19"></span></a>
+            <a class="icon-btn" href="app-block.html" aria-label="App block" title="App block"><span data-icon="shield" data-size="18"></span></a>
+            <a class="icon-btn" href="focus.html" aria-label="Focus timer" title="Focus timer"><span data-icon="timer" data-size="19"></span></a>
+            <button class="icon-btn icon-btn--brand" type="button" data-open="modal-add" aria-label="Add habit" title="Add habit"><span data-icon="plus" data-size="20"></span></button>
+          </div>
+        </header>
+
+        <div class="dash-grid">
+          <div class="dash-main">
+            <!-- calendar -->
+            <section class="calendar" aria-label="Choose a day">
+              <div class="cal-head">
+                <button class="cal-nav" id="prev-week" type="button" aria-label="Previous week"><span data-icon="chevron-left" data-size="16"></span></button>
+                <div class="cal-title">
+                  <strong id="cal-month">Dec 2026</strong>
+                  <span id="cal-range">This week</span>
+                </div>
+                <button class="cal-nav" id="next-week" type="button" aria-label="Next week"><span data-icon="chevron-right" data-size="16"></span></button>
+              </div>
+              <div class="day-strip" id="day-strip" role="group" aria-label="Days"></div>
+              <div class="legend">
+                <span><i class="dot dot--complete"></i> Complete</span>
+                <span><i class="dot dot--partial"></i> Partial</span>
+                <span><i class="dot dot--none"></i> None</span>
+              </div>
+            </section>
+
+            <!-- banners -->
+            <div class="banners">
+              <button class="motivation" id="motivation" type="button" aria-label="Show another quote">
+                <div>
+                  <h3>Daily motivation</h3>
+                  <p id="motivation-quote">Consistency beats perfection.</p>
+                </div>
+                <span class="bulb" aria-hidden="true"><span data-icon="sparkle" data-size="19"></span></span>
+              </button>
+
+              <button class="review-card" id="week-review" type="button">
+                <span class="review-left">
+                  <span class="review-icon"><span data-icon="calendar" data-size="19"></span></span>
+                  <span>
+                    <h4>Week in Review</h4>
+                    <p id="review-range">Last 7 days</p>
+                  </span>
+                </span>
+                <span class="chev" data-icon="chevron-right" data-size="18"></span>
+              </button>
+            </div>
+
+            <!-- habits -->
+            <div class="section-head">
+              <h2>Daily habits</h2>
+              <div class="segmented" role="group" aria-label="Layout">
+                <button type="button" id="layout-cards" class="is-active">
+                  <span data-icon="cards" data-size="15"></span> Cards
+                </button>
+                <button type="button" id="layout-grid">
+                  <span data-icon="grid" data-size="15"></span> Grid
+                </button>
+              </div>
+            </div>
+
+            <p class="hint" id="hint">Logging today.</p>
+
+            <div class="habits" id="habits"></div>
+          </div>
+
+          <!-- desktop rail -->
+          <aside class="dash-rail" aria-label="Today at a glance">
+            <section class="rail-card">
+              <div class="rail-head">
+                <h3>Today</h3>
+                <span class="pill pill--muted" id="rail-date">Today</span>
+              </div>
+              <div class="rail-today">
+                <div id="rail-ring"></div>
+                <div class="rail-copy">
+                  <strong id="rail-summary">0 of 0</strong>
+                  <span>habits complete</span>
+                </div>
+              </div>
+              <div class="rail-list" id="rail-list"></div>
+              <a class="btn btn-soft btn-sm btn-block" href="insights.html" style="margin-top: 14px">View insights</a>
+            </section>
+
+            <section class="rail-card">
+              <div class="rail-head">
+                <h3>Streaks</h3>
+                <a class="tiny muted" href="badges.html">All badges</a>
+              </div>
+              <div class="streak-big">
+                <span class="flame"><span data-icon="flame" data-size="20"></span></span>
+                <div>
+                  <strong id="rail-best">0 days</strong>
+                  <span>Best active streak</span>
+                </div>
+              </div>
+              <div class="rail-list" id="rail-streaks"></div>
+            </section>
+
+            <section class="rail-card">
+              <div class="rail-head"><h3>Quick tools</h3></div>
+              <div class="quick-links">
+                <a class="quick-link" href="focus.html"><span data-icon="timer" data-size="18"></span>Focus session</a>
+                <a class="quick-link" href="app-block.html"><span data-icon="shield" data-size="18"></span>App block</a>
+                <a class="quick-link" href="badges.html"><span data-icon="trophy" data-size="18"></span>Badge case</a>
+                <a class="quick-link" href="how-it-works.html"><span data-icon="layers" data-size="18"></span>How it works</a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-tabbar></div>
+
+  <!-- ========== ADD HABIT MODAL ========== -->
+  <div class="modal" id="modal-add" role="dialog" aria-modal="true" aria-labelledby="add-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="add-title">Create a habit</h3>
+          <p>Small, repeatable, easy to check off.</p>
+        </div>
+        <button class="icon-btn icon-btn--sm" type="button" data-close="modal-add" aria-label="Close"><span data-icon="close" data-size="18"></span></button>
+      </div>
+
+      <form id="habit-form">
+        <div class="field">
+          <label for="habit-title">Habit name</label>
+          <input class="input" id="habit-title" name="title" maxlength="42" placeholder="e.g. Morning Run" required autocomplete="off" />
+        </div>
+
+        <div class="field">
+          <span class="field-label">Type</span>
+          <div class="choice-row" id="intent-choices">
+            <button type="button" class="choice is-active" data-intent="Build a Habit">Build a Habit</button>
+            <button type="button" class="choice" data-intent="Quit a Habit">Quit a Habit</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="habit-note">Short description <span class="dim">(optional)</span></label>
+          <input class="input" id="habit-note" maxlength="80" placeholder="Why does this matter?" autocomplete="off" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="habit-category">Category</label>
+            <select class="input" id="habit-category"></select>
+          </div>
+          <div class="field">
+            <label for="habit-target">Daily target</label>
+            <input class="input" id="habit-target" type="number" min="1" max="50" value="1" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Active days</span>
+          <div class="weekday-picker" id="weekday-picker"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Colour</span>
+          <div class="swatches" id="swatches"></div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Icon</span>
+          <div class="icon-picker" id="icon-picker"></div>
+        </div>
+
+        <button class="btn btn-primary btn-block" type="submit">Add habit</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========== WEEK REVIEW MODAL ========== -->
+  <div class="modal" id="modal-review" role="dialog" aria-modal="true" aria-labelledby="review-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <h3 id="review-title">Week in Review</h3>
+          <p id="review-sub">Last 7 days</p>
+        </div>
+        <button class="icon-btn icon-btn--sm" type="button" data-close="modal-review" aria-label="Close"><span data-icon="close" data-size="18"></span></button>
+      </div>
+      <div id="review-body"></div>
+      <a class="btn btn-primary btn-block" href="insights.html" style="margin-top: 16px">Open full insights</a>
+    </div>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+</body>
+</html>

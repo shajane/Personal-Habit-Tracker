@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow settings — profile, appearance, reminders and your local habit data." />
+  <title>Settings · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div data-sidebar></div>
+
+    <div class="app-main">
+      <div class="page">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Preferences</p>
+            <h1>Settings</h1>
+            <p class="sub">Your profile, appearance and local data live here.</p>
+          </div>
+          <span class="pill pill--ok" id="save-state">Saved locally</span>
+        </header>
+
+        <div class="settings-grid">
+          <div>
+            <section class="panel">
+              <div class="section-head" style="margin-top: 0">
+                <h3>Profile</h3>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Display name</h4>
+                  <p>Shown in the dashboard greeting and the sidebar.</p>
+                </div>
+                <input class="input" id="name-input" maxlength="24" autocomplete="off" aria-label="Display name" />
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Plan</h4>
+                  <p>This demo unlocks every page, medal tier and window.</p>
+                </div>
+                <span class="pill pill--pro">PRO</span>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Week starts on</h4>
+                  <p>Used for the week in review range.</p>
+                </div>
+                <select class="input" id="week-start" aria-label="Week start" style="max-width: 140px">
+                  <option value="0">Sunday</option>
+                  <option value="1">Monday</option>
+                  <option value="6">Saturday</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="panel" style="margin-top: 14px">
+              <div class="section-head" style="margin-top: 0">
+                <h3>Appearance</h3>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Dark mode</h4>
+                  <p id="theme-copy">On — dark is the default. Turn it off for light mode.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px">
+                  <span class="small muted" id="theme-name">On</span>
+                  <button class="switch is-on" id="theme-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle dark mode"></button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Weekly review</h4>
+                  <p>Highlight the week in review card on the dashboard.</p>
+                </div>
+                <button class="switch is-on" id="review-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle weekly review"></button>
+              </div>
+            </section>
+
+            <section class="panel" style="margin-top: 14px">
+              <div class="section-head" style="margin-top: 0">
+                <h3>Reminders</h3>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Daily check-in reminder</h4>
+                  <p>A gentle nudge in the evening if habits are still open.</p>
+                </div>
+                <button class="switch is-on" id="reminder-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle reminders"></button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Streak protection</h4>
+                  <p>Show a warning on the dashboard when a streak is about to end.</p>
+                </div>
+                <button class="switch is-on" id="streak-switch" type="button" role="switch" aria-checked="true" aria-label="Toggle streak protection"></button>
+              </div>
+
+              <p class="tiny dim" style="margin-top: 12px">
+                This is a local demo — reminders are stored but no browser notification is scheduled.
+              </p>
+            </section>
+
+            <section class="panel" style="margin-top: 14px">
+              <div class="section-head" style="margin-top: 0">
+                <h3>Data</h3>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Export everything</h4>
+                  <p>Download a JSON backup of your habits, check-ins, block and settings.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="export-btn" type="button">
+                  <span data-icon="download" data-size="15"></span> Export
+                </button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Clear focus sessions</h4>
+                  <p>Remove the session history from the focus timer page.</p>
+                </div>
+                <button class="btn btn-ghost btn-sm" id="clear-sessions" type="button">Clear</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <h4>Reset demo data</h4>
+                  <p>Restore the original sample habits, history and block settings.</p>
+                </div>
+                <button class="btn btn-danger btn-sm" id="reset-btn" type="button">Reset</button>
+              </div>
+
+              <p class="tiny dim" style="margin-top: 12px" id="storage-line">Checking storage…</p>
+            </section>
+          </div>
+
+          <aside class="stack">
+            <div class="about-card">
+              <span class="brand-mark" data-icon="zap" data-size="20"></span>
+              <h3>HabitFlow</h3>
+              <p>A quiet habit tracker for desktop and mobile.</p>
+              <span class="ver">Version 1.0 · local build</span>
+            </div>
+
+            <section class="panel">
+              <div class="section-head" style="margin-top: 0">
+                <h3>At a glance</h3>
+              </div>
+              <div class="kv-grid">
+                <div class="kv"><span>Habits</span><strong id="stat-habits">0</strong></div>
+                <div class="kv"><span>Days done</span><strong id="stat-checkins">0</strong></div>
+                <div class="kv"><span>Best streak</span><strong id="stat-streak">0d</strong></div>
+                <div class="kv"><span>Badges</span><strong id="stat-badges">0</strong></div>
+              </div>
+              <a class="btn btn-soft btn-block btn-sm" href="how-it-works.html" style="margin-top: 14px">How the app works</a>
+            </section>
+
+            <section class="panel">
+              <h3 style="font-size: 0.92rem">Shortcuts</h3>
+              <div class="rail-list">
+                <a class="rail-item" href="dashboard.html"><span class="rail-name">Daily habits</span><span class="rail-count">→</span></a>
+                <a class="rail-item" href="insights.html"><span class="rail-name">Insights</span><span class="rail-count">→</span></a>
+                <a class="rail-item" href="badges.html"><span class="rail-name">Badge case</span><span class="rail-count">→</span></a>
+                <a class="rail-item" href="focus.html"><span class="rail-name">Focus timer</span><span class="rail-count">→</span></a>
+                <a class="rail-item" href="app-block.html"><span class="rail-name">App block</span><span class="rail-count">→</span></a>
+                <a class="rail-item" href="index.html"><span class="rail-name">Marketing site</span><span class="rail-count">→</span></a>
+              </div>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-tabbar></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/settings.js"></script>
+</body>
+</html>

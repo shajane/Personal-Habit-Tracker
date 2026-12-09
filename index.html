@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow — a habit tracker for PC and mobile. Build better habits, stop doomscrolling, unlock insights, focus with a timer and earn badges for every streak." />
+  <title>HabitFlow — Build better habits, one day at a time</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="land">
+  <header class="land-nav">
+    <a class="land-brand" href="index.html">
+      <span class="brand-mark" data-icon="zap" data-size="17"></span>
+      <span>Habit<span style="color: #0b8f68">Flow</span></span>
+    </a>
+
+    <nav class="land-links">
+      <a href="#features">Features</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="insights.html">Insights</a>
+      <a href="badges.html">Badges</a>
+    </nav>
+
+    <div class="land-nav-actions">
+      <a class="land-btn" href="dashboard.html">Open my dashboard <span data-icon="arrow-right" data-size="15"></span></a>
+    </div>
+  </header>
+
+  <!-- ============================ HERO ============================ -->
+  <section class="land-hero">
+    <div>
+      <span class="land-eyebrow"><span class="tag">NEW</span> Works on desktop and mobile</span>
+      <h1>
+        Build
+        <em>better habits</em>
+      </h1>
+      <p class="lede">
+        A calm, honest habit tracker. Check in with one tap, protect the hours you need,
+        and watch the days add up. No accounts, no noise — just your streaks.
+      </p>
+
+      <div class="land-cta">
+        <a class="land-btn" href="dashboard.html">Start tracking free <span data-icon="arrow-right" data-size="16"></span></a>
+        <a class="land-btn land-btn--ghost" href="how-it-works.html">See how it works</a>
+      </div>
+
+      <ul class="land-stats">
+        <li><strong id="land-habits">6</strong><span>habits ready to track</span></li>
+        <li><strong id="land-streak">24 days</strong><span>best streak on this device</span></li>
+        <li><strong>0</strong><span>accounts or cloud sync</span></li>
+      </ul>
+    </div>
+
+    <div class="land-visual">
+      <span class="visual-glow"></span>
+
+      <div class="phone" aria-hidden="true">
+        <div class="phone-screen">
+          <div class="ph-head">
+            <div>
+              <p class="ph-hello">Good morning,</p>
+              <p class="ph-name">Mary</p>
+            </div>
+            <div class="ph-actions">
+              <span class="ph-ic" data-icon="trophy" data-size="11"></span>
+              <span class="ph-ic is-brand" data-icon="plus" data-size="12"></span>
+            </div>
+          </div>
+
+          <div class="ph-days">
+            <div class="ph-day"><em>Tue</em><b>1</b><i></i></div>
+            <div class="ph-day"><em>Wed</em><b>2</b><i></i></div>
+            <div class="ph-day is-active"><em>Thu</em><b>3</b><i></i></div>
+            <div class="ph-day"><em>Fri</em><b>4</b><i></i></div>
+            <div class="ph-day"><em>Sat</em><b>5</b><i></i></div>
+          </div>
+
+          <div class="ph-banner">
+            <div>
+              <strong>Daily motivation</strong>
+              <span>Consistency beats perfection.</span>
+            </div>
+            <span class="ph-bulb" data-icon="sparkle" data-size="10"></span>
+          </div>
+
+          <div class="ph-review">
+            <span class="ph-ric" data-icon="calendar" data-size="10"></span>
+            <div>
+              <b>Week in Review</b>
+              <span>Nov 29 – Dec 5</span>
+            </div>
+          </div>
+
+          <div class="ph-section">
+            <b>Daily habits</b>
+            <span class="ph-toggle"><span class="on">Cards</span><span>Grid</span></span>
+          </div>
+
+          <div class="ph-habit ph-habit--run">
+            <div>
+              <b>Morning Run</b>
+              <span class="ph-desc">Build a Habit</span>
+              <div class="ph-steps"><i>−</i><i class="plus">+</i></div>
+            </div>
+            <div class="ph-ring" data-ring="run"></div>
+          </div>
+
+          <div class="ph-habit ph-habit--quit">
+            <div>
+              <b>Quit Doomscrolling <span class="ph-tag">Rest day</span></b>
+              <span class="ph-desc">Block apps during protected time.</span>
+              <div class="ph-steps"><i>−</i><i class="plus">+</i></div>
+            </div>
+            <div class="ph-ring" data-ring="quit"></div>
+          </div>
+
+          <div class="ph-tabbar">
+            <span class="ph-tab on"><span class="b"></span>Habits</span>
+            <span class="ph-tab"><span class="b"></span>Insights</span>
+            <span class="ph-tab"><span class="b"></span>Settings</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================ FEATURES ============================ -->
+  <section class="land-section" id="features">
+    <div class="land-section-head">
+      <h2>Everything a streak actually needs.</h2>
+      <p>Each screen is a real page in the app — open any card and start using it.</p>
+    </div>
+
+    <div class="feature-grid">
+      <a class="feature" href="dashboard.html">
+        <h3>Build<em>better habits</em></h3>
+        <p>One dashboard for the day. Tap, log, move on with your life.</p>
+        <span class="f-arrow">Open dashboard <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-head"><b>Daily habits</b><span class="mock-pill">Cards</span></div>
+            <div class="mock-days">
+              <div class="mock-day"><em>Tue</em><b>1</b><i></i></div>
+              <div class="mock-day"><em>Wed</em><b>2</b><i></i></div>
+              <div class="mock-day on"><em>Thu</em><b>3</b><i></i></div>
+              <div class="mock-day"><em>Fri</em><b>4</b><i></i></div>
+              <div class="mock-day"><em>Sat</em><b>5</b><i></i></div>
+            </div>
+            <div class="mock-motiv">
+              <b>Daily motivation</b>
+              <span>Consistency beats perfection.</span>
+            </div>
+            <div class="mock-row">
+              <div>
+                <b>Drink 8 Glasses</b>
+                <span>5 of 8 today</span>
+                <div class="mock-track"><i style="width: 62%"></i></div>
+              </div>
+              <span class="mock-pill">5/8</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="feature" href="app-block.html">
+        <h3>Stop<em>doomscrolling</em></h3>
+        <p>Lock the apps that pull you in during the hours you choose.</p>
+        <span class="f-arrow">Set up app block <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-block-head"><span>App block</span><span class="mock-pill">Guardian</span></div>
+            <div class="mock-progress"><i></i></div>
+            <div class="mock-chip-row">
+              <span class="mock-app"><i></i>TikTok</span>
+              <span class="mock-app"><i></i>Instagram</span>
+              <span class="mock-app"><i></i>YouTube</span>
+            </div>
+            <div class="mock-window">Bedtime<span>10 PM – 7 AM</span></div>
+            <div class="mock-chip-row" style="margin-bottom: 0">
+              <span class="mock-app">S</span><span class="mock-app">M</span><span class="mock-app">T</span>
+              <span class="mock-app">W</span><span class="mock-app">T</span><span class="mock-app">F</span><span class="mock-app">S</span>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="feature" href="insights.html">
+        <h3>Unlock<em>deep insights</em></h3>
+        <p>See completion, best days, streaks and the direction you are heading.</p>
+        <span class="f-arrow">Open insights <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-head"><b>Insights</b><span class="mock-pill">30 days</span></div>
+            <div class="mock-grid-2">
+              <div class="mock-stat"><span>Good habits (5)</span><b>71%</b><div class="mock-track"><i style="width: 71%"></i></div></div>
+              <div class="mock-stat"><span>To quit (1)</span><b>73%</b><div class="mock-track"><i style="width: 73%; background: #f0b429"></i></div></div>
+            </div>
+            <div class="mock-heat" data-mock-heat></div>
+          </div>
+        </div>
+      </a>
+
+      <a class="feature" href="focus.html">
+        <h3>Stay focused<em>with a timer</em></h3>
+        <p>One habit, one block of time. The timer keeps going across pages.</p>
+        <span class="f-arrow">Start a session <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-head"><b>Focus session</b><span class="mock-pill">Morning Run</span></div>
+            <div class="mock-preset-row">
+              <span class="mock-preset">15m</span>
+              <span class="mock-preset on">25m</span>
+              <span class="mock-preset">45m</span>
+            </div>
+            <div class="mock-timer">
+              <div class="mock-clock" data-mock-clock></div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="feature" href="badges.html">
+        <h3>Earn badges<em>for every streak</em></h3>
+        <p>Six tiers per habit, from Flint at one day to Onyx at sixty.</p>
+        <span class="f-arrow">Open badge case <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-head"><b>Badges</b><span class="mock-pill">24 of 36</span></div>
+            <div class="mock-badges">
+              <div class="mock-badge on"><div class="medal" data-icon="flame" data-size="15"></div>Flint</div>
+              <div class="mock-badge on"><div class="medal" data-icon="flame" data-size="15"></div>Ember</div>
+              <div class="mock-badge on"><div class="medal" data-icon="flame" data-size="15"></div>Spark</div>
+              <div class="mock-badge"><div class="medal" data-icon="lock" data-size="13"></div>Kin</div>
+            </div>
+          </div>
+        </div>
+      </a>
+
+      <a class="feature" href="how-it-works.html">
+        <h3>Know the<em>mechanics</em></h3>
+        <p>Every rule is documented: check-ins, rest days, streaks and roles.</p>
+        <span class="f-arrow">Read the rules <span data-icon="arrow-right" data-size="14"></span></span>
+        <div class="feature-mock">
+          <div class="mock">
+            <div class="mock-head"><b>Roles in the system</b><span class="mock-pill">4</span></div>
+            <div class="mock-row"><div><b>You</b><span>Show up, log the check-in</span></div><span class="mock-pill">Daily</span></div>
+            <div class="mock-row"><div><b>Habit engine</b><span>Streaks, rest days, badges</span></div><span class="mock-pill">Live</span></div>
+            <div class="mock-row"><div><b>Insight engine</b><span>Trends and heatmaps</span></div><span class="mock-pill">30d</span></div>
+            <div class="mock-row" style="margin-bottom: 0"><div><b>Guardian</b><span>Removes the cue</span></div><span class="mock-pill">On</span></div>
+          </div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ============================ BAND ============================ -->
+  <section class="land-band">
+    <div class="land-band-inner">
+      <div>
+        <h2>Designed for a phone.<br /><em>At home on a desktop.</em></h2>
+        <p>
+          The same app, two layouts: a bottom tab bar and full-width cards on mobile,
+          a sticky sidebar and a side rail on larger screens. Your data follows you
+          because it lives in the browser, not a server.
+        </p>
+      </div>
+      <ul class="band-points">
+        <li><span class="p-ic" data-icon="check" data-size="14"></span> One-tap check-ins on any device</li>
+        <li><span class="p-ic" data-icon="check" data-size="14"></span> Rest days that never punish you</li>
+        <li><span class="p-ic" data-icon="check" data-size="14"></span> Badges based on your best streak</li>
+        <li><span class="p-ic" data-icon="check" data-size="14"></span> Everything stored locally</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer class="land-footer">
+    <div class="land-footer-inner">
+      <a class="land-brand" href="index.html" style="font-size: 0.95rem">
+        <span class="brand-mark" data-icon="zap" data-size="15"></span>
+        <span>Habit<span style="color: #0b8f68">Flow</span></span>
+      </a>
+      <div class="land-footer-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="insights.html">Insights</a>
+        <a href="badges.html">Badges</a>
+        <a href="focus.html">Focus</a>
+        <a href="app-block.html">App block</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="settings.html">Settings</a>
+      </div>
+      <span>Built with HTML, CSS and vanilla JS.</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/landing.js"></script>
+</body>
+</html>

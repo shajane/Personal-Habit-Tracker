@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow insights — completion rates, streaks, best days and a day-by-day heatmap for every habit." />
+  <title>Insights · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div data-sidebar></div>
+
+    <div class="app-main">
+      <div class="page">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Analytics</p>
+            <h1>Insights</h1>
+            <p class="sub">The honest picture of how your habits are going.</p>
+          </div>
+          <div class="range-toggle" id="range-toggle" role="group" aria-label="Time range">
+            <button type="button" data-range="7">7 days</button>
+            <button type="button" data-range="30" class="is-active">30 days</button>
+            <button type="button" data-range="90">90 days</button>
+          </div>
+        </header>
+
+        <div class="stat-grid">
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Good habits <b id="good-count">(0)</b></span>
+              <span class="ic" style="color: var(--brand)" data-icon="trend-up" data-size="16"></span>
+            </div>
+            <p class="stat-value" id="good-pct">0%</p>
+            <div class="progress"><span id="good-bar" style="width: 0%"></span></div>
+            <p class="stat-foot" id="good-foot">0 of 0 days</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Habits to quit <b id="quit-count">(0)</b></span>
+              <span class="ic" style="color: var(--amber)" data-icon="shield" data-size="16"></span>
+            </div>
+            <p class="stat-value" id="quit-pct">0%</p>
+            <div class="progress"><span id="quit-bar" style="width: 0%; background: var(--amber)"></span></div>
+            <p class="stat-foot" id="quit-foot">0 of 0 days</p>
+          </article>
+
+          <article class="stat-card">
+            <div class="stat-top">
+              <span>Total habits</span>
+              <span class="ic muted" data-icon="layers" data-size="16"></span>
+            </div>
+            <p class="stat-value" id="total-habits">0</p>
+            <p class="stat-foot" id="total-foot">Best streak 0 days</p>
+          </article>
+        </div>
+
+        <article class="panel">
+          <div class="section-head" style="margin-top: 0">
+            <h3>Pick a habit</h3>
+            <span class="pill pill--muted" id="range-label">Last 30 days</span>
+          </div>
+
+          <div class="search-box">
+            <span data-icon="search" data-size="17"></span>
+            <input class="input" id="habit-search" type="search" placeholder="Search or pick a habit" autocomplete="off" aria-label="Search habits" />
+          </div>
+
+          <div class="chips" id="habit-chips"></div>
+        </article>
+
+        <article class="panel detail-card" id="detail" aria-live="polite"></article>
+
+        <article class="panel heatmap-panel">
+          <div class="section-head" style="margin-top: 0">
+            <h3>Completion heatmap</h3>
+            <span class="heat-legend">
+              Less
+              <i class="sw"></i><i class="sw l1"></i><i class="sw l2"></i><i class="sw l3"></i><i class="sw l4"></i>
+              More
+            </span>
+          </div>
+          <p class="small muted" id="heat-sub">Day-by-day history for the last 13 weeks.</p>
+          <p class="month-row" id="month-row"></p>
+          <div class="heat-wrap">
+            <div class="heat-days"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+            <div class="heat" id="heatmap"></div>
+          </div>
+        </article>
+
+        <article class="panel" style="margin-top: 12px">
+          <h3>What the numbers mean</h3>
+          <div class="mech-grid" style="margin-top: 14px">
+            <div class="mech">
+              <div class="mech-ic" data-icon="target" data-size="19"></div>
+              <h3>Completion rate</h3>
+              <p>Completed check-ins divided by the days that habit was scheduled. Rest days never count against you.</p>
+            </div>
+            <div class="mech">
+              <div class="mech-ic" data-icon="flame" data-size="19"></div>
+              <h3>Streaks</h3>
+              <p>A streak is consecutive scheduled days. Today never breaks a streak until the day is over.</p>
+            </div>
+            <div class="mech">
+              <div class="mech-ic" data-icon="trend-up" data-size="19"></div>
+              <h3>Trend</h3>
+              <p>Compares the first half of the selected range with the second half, so you can spot drift early.</p>
+            </div>
+          </div>
+          <p class="small muted" style="margin-top: 14px">
+            Want the full rules? <a href="how-it-works.html" style="color: var(--brand); font-weight: 600">Read how the mechanics work →</a>
+          </p>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <div data-tabbar></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/insights.js"></script>
+</body>
+</html>

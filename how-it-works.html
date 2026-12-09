@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="How HabitFlow works — the rules behind check-ins, rest days, streaks, badges, insights, focus sessions and the app block." />
+  <title>How it works · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div data-sidebar></div>
+
+    <div class="app-main">
+      <div class="page">
+        <header class="how-hero">
+          <p class="eyebrow" style="color: rgba(255, 255, 255, 0.6)">The rules of the game</p>
+          <h1>Good habits, built on mechanics you can actually understand.</h1>
+          <p>
+            No mystery scores. Every number on your dashboard comes from a check-in you made, on a day
+            the habit was scheduled. Here is exactly how the system thinks.
+          </p>
+          <div class="hero-tags">
+            <span class="hero-tag">Check-ins</span>
+            <span class="hero-tag">Rest days</span>
+            <span class="hero-tag">Streaks</span>
+            <span class="hero-tag">Badges</span>
+            <span class="hero-tag">Insights</span>
+            <span class="hero-tag">Guardian block</span>
+          </div>
+        </header>
+
+        <section class="panel" style="margin-bottom: 14px">
+          <div class="section-head" style="margin-top: 0">
+            <h3>The daily loop</h3>
+            <span class="tiny dim">Repeat until it is automatic</span>
+          </div>
+          <div class="loop">
+            <div class="loop-step">
+              <span class="num">1</span>
+              <strong>Pick the habit</strong>
+              <span>One clear action with a daily target — one run, eight glasses, a clean screen day.</span>
+            </div>
+            <div class="loop-step">
+              <span class="num">2</span>
+              <strong>Show up</strong>
+              <span>Do the thing. Focus sessions and app blocks remove the friction and the cue.</span>
+            </div>
+            <div class="loop-step">
+              <span class="num">3</span>
+              <strong>Log the check-in</strong>
+              <span>Tap + on the habit card. That is the only thing that creates progress.</span>
+            </div>
+            <div class="loop-step">
+              <span class="num">4</span>
+              <strong>Review the week</strong>
+              <span>Insights show what is improving and what is quietly slipping away.</span>
+            </div>
+          </div>
+        </section>
+
+        <div class="mech-grid">
+          <article class="mech">
+            <div class="mech-ic" data-icon="check" data-size="19"></div>
+            <h3>Check-ins &amp; targets</h3>
+            <p>A check-in is one tap. Habits with a target above 1 (like 8 glasses) fill up gradually, so a partial day still counts as partial progress.</p>
+            <ul>
+              <li>Target 1 → one tap completes the day.</li>
+              <li>Target 8 → 3/8 shows an amber partial dot.</li>
+              <li>You can only check in on the day itself.</li>
+            </ul>
+          </article>
+
+          <article class="mech">
+            <div class="mech-ic" data-icon="target" data-size="19"></div>
+            <h3>Completion rate</h3>
+            <p>Completion is completed check-ins divided by scheduled days in the selected window. It is weighted by opportunity, not by calendar length.</p>
+            <ul>
+              <li>7, 30 and 90 day windows.</li>
+              <li>Rest days never count against you.</li>
+              <li>Missing a day lowers the rate, not the badge.</li>
+            </ul>
+          </article>
+
+          <article class="mech">
+            <div class="mech-ic" data-icon="flame" data-size="19"></div>
+            <h3>Streaks &amp; rest days</h3>
+            <p>A streak counts consecutive scheduled days that are complete. Rest days are skipped entirely — they neither add nor break.</p>
+            <ul>
+              <li>Today never breaks a streak until midnight.</li>
+              <li>Habits can run on specific weekdays.</li>
+              <li>The dashboard marks rest days clearly.</li>
+            </ul>
+          </article>
+
+          <article class="mech">
+            <div class="mech-ic" data-icon="trophy" data-size="19"></div>
+            <h3>Badge tiers</h3>
+            <p>Each habit has six medals, earned from its longest streak — so a bad month never erases what you already proved you can do.</p>
+            <ul>
+              <li>Flint 1 · Ember 3 · Spark 7</li>
+              <li>Kin 14 · Blaze 30 · Onyx 60</li>
+              <li>Earned medals stay earned.</li>
+            </ul>
+          </article>
+
+          <article class="mech">
+            <div class="mech-ic" data-icon="chart" data-size="19"></div>
+            <h3>Insights &amp; trend</h3>
+            <p>The insights page compares the first half of a range with the second half. That turns raw history into a direction: improving, steady or slipping.</p>
+            <ul>
+              <li>Best day, current and longest streak.</li>
+              <li>13-week contribution heatmap.</li>
+              <li>Separate good vs. quit habit stats.</li>
+            </ul>
+          </article>
+
+          <article class="mech">
+            <div class="mech-ic" data-icon="shield" data-size="19"></div>
+            <h3>Guardian block &amp; focus</h3>
+            <p>The block removes the cue during the hours you choose. A focus session gives the replacement behaviour a container: one habit, one timer.</p>
+            <ul>
+              <li>Block apps by window and weekday.</li>
+              <li>15 / 25 / 45 / 60 minute sessions.</li>
+              <li>Sessions are logged, check-ins are manual.</li>
+            </ul>
+          </article>
+        </div>
+
+        <section class="panel" style="margin-top: 14px">
+          <div class="section-head" style="margin-top: 0">
+            <h3>Roles in the system</h3>
+            <span class="tiny dim">Who does what</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="roles-table">
+              <thead>
+                <tr>
+                  <th>Role</th>
+                  <th>Responsibility</th>
+                  <th>Where you see it</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>You</td>
+                  <td>Choose honest habits, do the work, and log the check-in on the day. The system can remove friction but it cannot do the run for you.</td>
+                  <td>Dashboard</td>
+                </tr>
+                <tr>
+                  <td>Habit engine</td>
+                  <td><strong>Turns check-ins into facts.</strong> Calculates completion, partial days, streaks, rest days, best day and badge tiers.</td>
+                  <td>Dashboard, Badges</td>
+                </tr>
+                <tr>
+                  <td>Insight engine</td>
+                  <td><strong>Turns facts into direction.</strong> Builds the 7/30/90-day comparisons, good vs. quit split, trend labels and heatmaps.</td>
+                  <td>Insights</td>
+                </tr>
+                <tr>
+                  <td>Guardian</td>
+                  <td><strong>Removes the cue.</strong> Locks the apps you selected during a protected window, on the days you picked.</td>
+                  <td>App block</td>
+                </tr>
+                <tr>
+                  <td>Focus timer</td>
+                  <td><strong>Gives the replacement a container.</strong> Counts down a session, keeps it across pages, and records it in the session log.</td>
+                  <td>Focus timer</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top: 14px">
+          <div class="section-head" style="margin-top: 0">
+            <h3>What counts as what</h3>
+            <span class="tiny dim">Quick reference</span>
+          </div>
+          <div style="overflow-x: auto">
+            <table class="roles-table">
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Rule</th>
+                  <th>Looks like</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Complete</td>
+                  <td>Check-ins on today's date reach the daily target, and the habit is scheduled today.</td>
+                  <td>Green dot, filled ring</td>
+                </tr>
+                <tr>
+                  <td>Partial</td>
+                  <td>Some target progress was logged, but not enough to finish the day.</td>
+                  <td>Amber dot</td>
+                </tr>
+                <tr>
+                  <td>None</td>
+                  <td>The habit was scheduled, but no check-in was logged.</td>
+                  <td>Grey dot</td>
+                </tr>
+                <tr>
+                  <td>Rest day</td>
+                  <td>The habit is not scheduled on that weekday. It is skipped in every stat.</td>
+                  <td>“Rest day” badge</td>
+                </tr>
+                <tr>
+                  <td>Streak</td>
+                  <td>Consecutive scheduled days completed, ending today or yesterday.</td>
+                  <td>Flame count</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel" style="margin-top: 14px">
+          <div class="section-head" style="margin-top: 0">
+            <h3>Questions people ask</h3>
+          </div>
+          <div class="faq">
+            <details class="faq-item" open>
+              <summary>Does missing a day delete my badges?</summary>
+              <p>No. Badges are earned from your longest streak, so they stay unlocked. The current streak resets, which is why the dashboard shows both current and best streaks.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Why is my habit showing “Rest day” when I want to log it?</summary>
+              <p>That habit is scheduled for specific weekdays. Open the habit on the dashboard and adjust its active days, or switch to a day it runs. Rest days are intentionally excluded from stats.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Can I log yesterday?</summary>
+              <p>No — check-ins only happen on the day itself, so a streak means you actually showed up. You can still browse past days; they are read-only.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Where is my data stored?</summary>
+              <p>In your browser's local storage. Nothing leaves your device, there is no account and no server. Use Settings → Export data if you want a backup file.</p>
+            </details>
+            <details class="faq-item">
+              <summary>Does the app block actually block apps?</summary>
+              <p>This is a web demo, so it stores your block configuration and shows how the mechanic works. On a native mobile app, the same settings would drive the operating system's screen-time API.</p>
+            </details>
+          </div>
+        </section>
+
+        <div class="land-band" style="margin: 14px 0 0">
+          <div class="land-band-inner">
+            <div>
+              <h2>Ready to run the loop?</h2>
+              <p>Your dashboard is seeded with a demo history so every chart has something to say. Reset it any time from Settings.</p>
+            </div>
+            <div class="band-points">
+              <a class="land-btn" href="dashboard.html">Open the dashboard</a>
+              <a class="land-btn land-btn--ghost" href="insights.html" style="color: #eafff5; border-color: rgba(255, 255, 255, 0.25)">See my insights</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-tabbar></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script>
+    UI.initChrome("how");
+  </script>
+</body>
+</html>

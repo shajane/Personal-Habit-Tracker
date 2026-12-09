@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="HabitFlow focus timer — 25 minute focus sessions tied to the habit you are building." />
+  <title>Focus timer · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body>
+  <div class="app">
+    <div data-sidebar></div>
+
+    <div class="app-main">
+      <div class="page">
+        <header class="page-head">
+          <div>
+            <p class="eyebrow">Deep work</p>
+            <h1>Focus session</h1>
+            <p class="sub">Pick a habit, set the clock, give it your full attention.</p>
+          </div>
+          <a class="btn btn-ghost btn-sm" href="dashboard.html">
+            <span data-icon="arrow-left" data-size="15"></span> Back to habits
+          </a>
+        </header>
+
+        <div class="focus-layout">
+          <section class="focus-card">
+            <div class="focus-habit">
+              <label>Focusing on</label>
+              <div class="chips" id="focus-habits" style="justify-content: center"></div>
+            </div>
+
+            <div class="focus-presets" id="presets">
+              <button class="preset" type="button" data-min="15">15m</button>
+              <button class="preset is-active" type="button" data-min="25">25m</button>
+              <button class="preset" type="button" data-min="45">45m</button>
+              <button class="preset" type="button" data-min="60">60m</button>
+              <button class="preset" type="button" id="custom-preset">Custom</button>
+            </div>
+
+            <div id="custom-wrap" style="display: none; gap: 8px; align-items: center; margin-bottom: 18px">
+              <input class="input" id="custom-min" type="number" min="1" max="180" value="90" style="max-width: 96px; text-align: center" aria-label="Custom minutes" />
+              <button class="btn btn-ghost btn-sm" type="button" id="custom-apply">Set minutes</button>
+            </div>
+
+            <div class="focus-clock">
+              <svg class="clock-svg" viewBox="0 0 240 240" aria-hidden="true">
+                <circle class="clock-track" cx="120" cy="120" r="108"></circle>
+                <circle class="clock-arc" id="clock-arc" cx="120" cy="120" r="108"></circle>
+              </svg>
+              <div class="clock-copy">
+                <strong id="clock-time">25:00</strong>
+                <span id="clock-total">/ 25:00</span>
+              </div>
+            </div>
+
+            <div class="focus-actions">
+              <button class="btn btn-primary" id="btn-toggle" type="button">
+                <span data-icon="play" data-size="16"></span> Start
+              </button>
+              <button class="btn btn-ghost" id="btn-reset" type="button">
+                <span data-icon="refresh" data-size="16"></span> Reset
+              </button>
+            </div>
+
+            <button class="btn btn-ghost btn-sm" id="btn-log" type="button" style="margin-top: 10px">
+              <span data-icon="check" data-size="15"></span> Log a check-in for today
+            </button>
+
+            <p class="focus-note" id="focus-note">
+              Close the other tabs. One habit, one block of time.
+            </p>
+          </section>
+
+          <aside class="side-stack">
+            <section class="panel">
+              <div class="rail-head">
+                <h3>Recent sessions</h3>
+                <span class="pill pill--muted" id="session-count">0 today</span>
+              </div>
+              <div class="session-list" id="sessions"></div>
+            </section>
+
+            <section class="panel">
+              <h3>Make it count</h3>
+              <div class="tip-list">
+                <div class="tip"><span class="tip-dot">1</span><span>Put the phone in another room — the block is easier when it is out of reach.</span></div>
+                <div class="tip"><span class="tip-dot">2</span><span>Start with 25 minutes. You can always add another block after.</span></div>
+                <div class="tip"><span class="tip-dot">3</span><span>Log the check-in only after the session ends, not when you start.</span></div>
+              </div>
+            </section>
+
+            <section class="panel" style="background: var(--brand-soft); border-color: transparent">
+              <h3 style="font-size: 0.92rem">Using a protected window?</h3>
+              <p class="small" style="color: var(--muted); margin-top: 4px">
+                Pair a focus session with the app block so the apps you are avoiding stay locked.
+              </p>
+              <a class="btn btn-primary btn-sm btn-block" href="app-block.html" style="margin-top: 12px">Open app block</a>
+            </section>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div data-tabbar></div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/focus.js"></script>
+</body>
+</html>
