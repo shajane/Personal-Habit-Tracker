@@ -25,6 +25,9 @@ no npm install, no server required. Everything is stored in the browser with `lo
 
 No compilation or terminal commands are needed.
 
+The layout adapts automatically: sidebar on wide screens (`≥ 960px`), a bottom tab bar on
+phones and tablets, and habit cards or a compact grid on the dashboard.
+
 ## Project structure
 
 ```
@@ -38,6 +41,7 @@ how-it-works.html
 settings.html
 assets/
   css/app.css          ← the whole design system (dark app + light landing)
+  favicon.svg          ← app icon used by every page
   js/store.js          ← data layer: habits, logs, streaks, badges, storage
   js/ui.js             ← icons, sidebar, mobile tab bar, rings, toasts, modals
   js/dashboard.js

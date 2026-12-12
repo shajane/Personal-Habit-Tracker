@@ -193,7 +193,7 @@
     $("#block-summary").innerHTML = `
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:10px">
         <div>
-          <h3>Guardian mode</h3>
+          <h3>Your block</h3>
           <p>${block.active ? "On" : "Paused"} · ${block.apps.length} app${block.apps.length === 1 ? "" : "s"}</p>
         </div>
         <span style="opacity:.8">${icon("shield-check", 24)}</span>

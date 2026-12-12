@@ -4242,7 +4242,7 @@ details.faq-item p {
 }
 
 /* ------------------------- 13. responsive ------------------------- */
-@media (max-width: 1023px) {
+@media (max-width: 959px) {
   .app {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -4260,7 +4260,7 @@ details.faq-item p {
   }
 }
 
-@media (min-width: 1024px) {
+@media (min-width: 960px) {
   .tabbar {
     display: none;
   }
@@ -4272,6 +4272,42 @@ details.faq-item p {
 @media (max-width: 560px) {
   .page {
     padding: 16px 13px 104px;
+  }
+  .block-steps {
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding-bottom: 2px;
+  }
+  .block-steps::-webkit-scrollbar {
+    display: none;
+  }
+  .block-step {
+    flex: none;
+    gap: 5px;
+    padding: 4px 7px;
+    font-size: 0.66rem;
+    white-space: nowrap;
+  }
+  .block-step .n {
+    width: 17px;
+    height: 17px;
+    font-size: 0.6rem;
+  }
+  .block-step-sep {
+    flex: none;
+    width: 7px;
+    min-width: 0;
+  }
+  .setting-row {
+    flex-wrap: wrap;
+  }
+  .setting-row .input {
+    max-width: none;
+    width: 100%;
+  }
+  .setting-row > :last-child {
+    margin-left: auto;
   }
   .topbar {
     margin-bottom: 16px;
@@ -4338,6 +4374,21 @@ details.faq-item p {
   }
   .feature {
     min-height: 300px;
+  }
+}
+
+@media (max-width: 400px) {
+  .day-strip {
+    grid-auto-columns: minmax(36px, 1fr);
+    gap: 4px;
+  }
+  .day-pill {
+    border-radius: 14px;
+    padding: 9px 3px 8px;
+  }
+  .block-step {
+    padding: 4px 6px;
+    font-size: 0.62rem;
   }
 }
 
