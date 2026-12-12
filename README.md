@@ -1,20 +1,25 @@
 # HabitFlow — a habit tracker for PC and mobile
 
 A multi-page habit tracker built with plain **HTML, CSS and JavaScript** — no build step,
-no npm install, no server required. Everything is stored in the browser with `localStorage`.
+no npm install, no server required. Habits are stored in the browser with `localStorage`,
+and an optional free **Supabase** account adds real sign-up/login plus cross-device sync.
+Without Supabase keys the tracker still works (guest mode) and accounts work locally on
+that browser.
 
 ## Pages
 
 | File | What it is |
 | --- | --- |
 | `index.html` | Marketing / landing page (the green feature cards) |
+| `signup.html` | Create an account (cloud sync or device-only fallback) |
+| `login.html` | Sign in, forgot password, and the password-recovery form |
 | `dashboard.html` | Daily habits dashboard: date strip, motivation, week review, habit cards / grid |
 | `insights.html` | 7 / 30 / 90 day stats, per-habit detail, 13-week heatmap |
 | `badges.html` | Streak medals — Flint, Ember, Spark, Kin, Blaze, Onyx |
 | `focus.html` | Focus timer with 15/25/45/60 minute presets and a session log |
 | `app-block.html` | Doomscrolling block setup: apps, protected window, days, type |
 | `how-it-works.html` | The mechanics and roles behind every number |
-| `settings.html` | Name, theme, reminders, export, reset |
+| `settings.html` | Account & sync, name, theme, reminders, export, reset |
 
 ## How to run it
 
@@ -32,6 +37,8 @@ phones and tablets, and habit cards or a compact grid on the dashboard.
 
 ```
 index.html
+signup.html
+login.html
 dashboard.html
 insights.html
 badges.html
@@ -40,8 +47,11 @@ app-block.html
 how-it-works.html
 settings.html
 assets/
-  css/app.css          ← the whole design system (dark app + light landing)
+  css/app.css          ← the whole design system (dark app + light landing + auth)
   favicon.svg          ← app icon used by every page
+  js/config.js         ← paste your Supabase URL + anon key here
+  js/cloud.js          ← accounts, session handling and cross-device sync
+  js/auth.js           ← login / sign-up / reset form behaviour
   js/store.js          ← data layer: habits, logs, streaks, badges, storage
   js/ui.js             ← icons, sidebar, mobile tab bar, rings, toasts, modals
   js/dashboard.js
@@ -51,8 +61,65 @@ assets/
   js/appblock.js
   js/settings.js
   js/landing.js
+supabase/
+  schema.sql           ← run this once in the Supabase SQL editor
 legacy-single-page/    ← the earlier one-page prototype, kept as a reference
 ```
+
+## Accounts & cross-device sync
+
+GitHub Pages can only serve static files, so syncing needs a hosted backend. This project
+uses **Supabase** (free Postgres + email/password auth + row-level security). The site stays
+static and keeps working on GitHub Pages.
+
+### 1. Create the project
+
+1. Sign up at [supabase.com](https://supabase.com) and create a free project.
+2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it.
+   This creates the `habitflow_states` table and locks it down so each user can only
+   read and write their own row.
+3. Open **Project Settings → API** and copy:
+   - **Project URL**
+   - **anon public** key
+
+### 2. Paste the keys
+
+Edit `assets/js/config.js`:
+
+```js
+window.HF_CONFIG = {
+  supabaseUrl: "https://YOUR-PROJECT.supabase.co",
+  supabaseAnonKey: "YOUR-ANON-PUBLIC-KEY",
+  table: "habitflow_states"
+};
+```
+
+Commit and push that file. The **anon** key is designed to be public — row-level security
+keeps every account private. Never put the `service_role` key in the front end.
+
+### 3. Try it
+
+- Open **`signup.html`**, create an account, then sign in on a second device with the same
+  email and password. Habits, check-ins, badges, block settings and the focus log follow you.
+- **Settings → Account & sync → Sync now** forces an immediate pull/push.
+- Supabase watches the tab: when you come back to it, newer cloud data is pulled automatically.
+- The auth note on the sign-up/login pages tells you which mode is active. With no keys,
+  you get **device-only accounts** so you can still test the flow end to end.
+
+### Email confirmation and password reset
+
+- Cloud email links need an `http://` or `https://` address — use Live Server or the deployed
+  site while testing confirmation and recovery. Device-only accounts work from `file://` too.
+- Supabase enables email confirmation by default. New users see a “check your inbox” screen.
+  Confirm the email, then sign in.
+- For quick local testing you can turn confirmation off in
+  **Authentication → Providers → Email**.
+- Set **Authentication → URL Configuration → Site URL** to your deployed site (for example
+  `https://yourname.github.io/Personal-Habit-Tracker/`) so confirmation links come back to HabitFlow.
+- “Forgot password?” sends a Supabase reset link. Add your deployed URL (for example
+  `https://yourname.github.io/Personal-Habit-Tracker/login.html`) under
+  **Authentication → URL Configuration → Redirect URLs** so the recovery link returns to
+  the login page and shows the “choose a new password” form.
 
 ## The data model
 
@@ -92,4 +159,9 @@ Want to start from a clean slate? **Settings → Reset demo data** rebuilds the 
   real OS-level blocking needs a native mobile wrapper (Capacitor / React Native) plus the
   platform screen-time API.
 - Reminders are stored but do not schedule browser notifications.
-- Clearing site data deletes your habits. Export a backup first from Settings.
+- Guest data and **device-only** accounts live in `localStorage`. Clearing site data deletes
+  them — export a backup first from Settings. Cloud accounts are restored when you sign in again.
+- Device-only accounts exist so the sign-up/login flow works without keys. Their password
+  hashing is lightweight and they are not a substitute for the real Supabase accounts.
+- Sync is last-write-wins based on the state's `updatedAt` timestamp. It is designed for one
+  person on a few devices, not simultaneous collaborative editing.

@@ -292,6 +292,18 @@
     } catch (err) {
       /* storage might be full / disabled — app keeps working in memory */
     }
+    if (typeof window.habitFlowAfterSave === "function") {
+      try {
+        window.habitFlowAfterSave(state);
+      } catch (err) {}
+    }
+  }
+
+  function replaceState(next) {
+    if (!next || !Array.isArray(next.habits)) return false;
+    state = migrate(next);
+    save();
+    return true;
   }
 
   function reset() {
@@ -586,6 +598,7 @@
     },
     save,
     reset,
+    replaceState,
     exportJSON,
 
     // dates

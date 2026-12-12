@@ -28,14 +28,56 @@
           <div>
             <p class="eyebrow">Preferences</p>
             <h1>Settings</h1>
-            <p class="sub">Your profile, appearance and local data live here.</p>
+            <p class="sub">Your account, profile, appearance and data live here.</p>
           </div>
-          <span class="pill pill--ok" id="save-state">Saved locally</span>
+          <span class="pill pill--ok" id="save-state">Saved</span>
         </header>
 
         <div class="settings-grid">
           <div>
-            <section class="panel">
+            <section class="panel" id="account">
+              <div class="section-head" style="margin-top: 0">
+                <h3>Account &amp; sync</h3>
+                <a class="small muted" href="login.html" id="account-switch-link" hidden>Switch</a>
+              </div>
+
+              <div class="account-row" id="account-guest">
+                <p class="account-blurb">
+                  You're tracking as a guest, stored only in this browser. Create a free account to
+                  keep habits, badges and focus sessions together on your phone and PC.
+                </p>
+                <div class="account-actions">
+                  <a class="btn btn-primary btn-sm" href="signup.html">Create account</a>
+                  <a class="btn btn-ghost btn-sm" href="login.html">Sign in</a>
+                </div>
+              </div>
+
+              <div class="account-row" id="account-user" hidden>
+                <div class="auth-identity">
+                  <div class="avatar" id="account-avatar">M</div>
+                  <div>
+                    <strong id="account-name">Friend</strong>
+                    <span id="account-email">you@example.com</span>
+                  </div>
+                </div>
+                <div class="account-meta">
+                  <span class="pill" id="account-mode">This device</span>
+                  <span class="tiny dim" id="account-sync">Checking sync…</span>
+                </div>
+                <div class="account-actions">
+                  <button class="btn btn-ghost btn-sm" id="account-sync-btn" type="button">
+                    <span data-icon="sync" data-size="14"></span> Sync now
+                  </button>
+                  <button class="btn btn-ghost btn-sm" id="account-signout" type="button">
+                    <span data-icon="log-out" data-size="14"></span> Sign out
+                  </button>
+                </div>
+              </div>
+
+              <p class="tiny dim account-hint" id="account-hint"></p>
+            </section>
+
+            <section class="panel" style="margin-top: 14px">
               <div class="section-head" style="margin-top: 0">
                 <h3>Profile</h3>
               </div>
@@ -160,7 +202,7 @@
               <span class="brand-mark" data-icon="zap" data-size="20"></span>
               <h3>HabitFlow</h3>
               <p>A quiet habit tracker for desktop and mobile.</p>
-              <span class="ver">Version 1.0 · local build</span>
+              <span class="ver">Version 1.1 · local-first</span>
             </div>
 
             <section class="panel">
@@ -196,6 +238,8 @@
   <div data-tabbar></div>
 
   <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cloud.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/settings.js"></script>
 </body>

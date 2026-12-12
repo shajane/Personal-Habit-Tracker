@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to HabitFlow and pick up your habits, streaks, badges and focus sessions on any device." />
+  <title>Sign in · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1015" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="auth-body" data-auth-page="login">
+  <div class="auth-shell">
+    <aside class="auth-brand">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" data-icon="zap" data-size="17"></span>
+        <span class="brand-text">Habit<span>Flow</span></span>
+      </a>
+
+      <div class="auth-brand-copy">
+        <p class="eyebrow">Welcome back</p>
+        <h1>Yesterday was a vote. <em>Today is another.</em></h1>
+        <p>Sign in and your habits, heatmap, badges and focus log are exactly where you left them — on any device.</p>
+        <ul class="auth-points">
+          <li><span class="auth-check" data-icon="check" data-size="13"></span> Streaks picked up mid-flight</li>
+          <li><span class="auth-check" data-icon="check" data-size="13"></span> Works offline, syncs when online</li>
+          <li><span class="auth-check" data-icon="check" data-size="13"></span> No ads, no noise, no selling data</li>
+        </ul>
+      </div>
+
+      <div class="auth-preview" aria-hidden="true">
+        <div class="ap-head"><span>This week</span><span>85% complete</span></div>
+        <div class="ap-row">
+          <span class="ap-mark" data-icon="check" data-size="13"></span>
+          <div><b>Meditate</b><span>10 min · 6 day streak</span></div>
+          <em>Done</em>
+        </div>
+        <div class="ap-row">
+          <span class="ap-mark" data-icon="check" data-size="13"></span>
+          <div><b>Read pages</b><span>12 of 10 pages</span></div>
+          <em>120%</em>
+        </div>
+        <div class="ap-row">
+          <span class="ap-mark" data-icon="shield" data-size="13"></span>
+          <div><b>Quit scrolling</b><span>Guardian active</span></div>
+          <em>On</em>
+        </div>
+      </div>
+
+      <div class="auth-quote">
+        <span class="q-mark" data-icon="heart" data-size="16"></span>
+        <div>
+          <strong>“You do not rise to the level of your goals. You fall to the level of your systems.”</strong>
+          <span>James Clear · Atomic Habits</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-top">
+        <a class="auth-back" href="index.html">
+          <span data-icon="arrow-left" data-size="16"></span> Back to home
+        </a>
+        <button class="auth-theme" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span data-icon="moon2" data-size="17"></span>
+        </button>
+      </div>
+
+      <div class="auth-card">
+        <!-- ================= sign in ================= -->
+        <section data-auth-view="login">
+          <div class="auth-head">
+            <span class="auth-kicker">Sign in</span>
+            <h2>Pick up where you left off.</h2>
+            <p>Your next check-in is waiting. Sign in to keep every streak in sync.</p>
+          </div>
+
+          <div class="auth-note" id="auth-note">
+            <span data-icon="cloud" data-size="16"></span>
+            <div>Checking how accounts are stored…</div>
+          </div>
+
+          <div class="auth-alert" id="auth-alert" role="alert"></div>
+
+          <form class="auth-form" id="login-form" novalidate>
+            <div class="field auth-field" data-field="email">
+              <label class="field-label" for="email">Email address</label>
+              <input class="input" id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <div class="field auth-field" data-field="password">
+              <div class="field-label">
+                <label for="password">Password</label>
+                <a href="#" id="forgot-link">Forgot password?</a>
+              </div>
+              <div class="pw-wrap">
+                <input class="input" id="password" name="password" type="password" placeholder="Your password" autocomplete="current-password" />
+                <button class="pw-toggle" type="button" data-pw-toggle="password" aria-label="Show password">
+                  <span data-icon="eye" data-size="16"></span>
+                </button>
+              </div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <button class="btn btn-primary auth-submit" type="submit" id="submit-btn">
+              <span data-submit-label>Sign in</span>
+              <span class="auth-spinner" hidden></span>
+            </button>
+          </form>
+
+          <p class="auth-alt">New to HabitFlow? <a href="signup.html">Create an account</a></p>
+          <a class="auth-skip" href="dashboard.html">Continue without an account <span data-icon="arrow-right" data-size="14"></span></a>
+        </section>
+
+        <!-- ================= forgot password ================= -->
+        <section data-auth-view="reset" hidden>
+          <div class="auth-head">
+            <span class="auth-kicker">Reset password</span>
+            <h2>Forgot your password?</h2>
+            <p>Enter the email you signed up with and we'll send you a secure reset link.</p>
+          </div>
+
+          <div class="auth-alert" id="reset-alert" role="alert"></div>
+
+          <form class="auth-form" id="reset-form" novalidate>
+            <div class="field auth-field" data-field="email">
+              <label class="field-label" for="reset-email">Email address</label>
+              <input class="input" id="reset-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" inputmode="email" />
+              <span class="field-error" data-error-for="email"></span>
+            </div>
+
+            <button class="btn btn-primary auth-submit" type="submit" id="reset-btn">
+              <span data-submit-label>Send reset link</span>
+              <span class="auth-spinner" hidden></span>
+            </button>
+          </form>
+
+          <button class="btn btn-ghost auth-reset-cancel" type="button" id="reset-cancel">Back to sign in</button>
+        </section>
+
+        <!-- ================= set new password (recovery link) ================= -->
+        <section data-auth-view="recovery" hidden>
+          <div class="auth-head">
+            <span class="auth-kicker">New password</span>
+            <h2>Choose a fresh password.</h2>
+            <p>You opened a secure reset link. Pick a password of at least 8 characters.</p>
+          </div>
+
+          <div class="auth-alert" id="recovery-alert" role="alert"></div>
+
+          <form class="auth-form" id="recovery-form" novalidate>
+            <div class="field auth-field" data-field="password">
+              <label class="field-label" for="new-password">New password</label>
+              <div class="pw-wrap">
+                <input class="input" id="new-password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" />
+                <button class="pw-toggle" type="button" data-pw-toggle="new-password" aria-label="Show password">
+                  <span data-icon="eye" data-size="16"></span>
+                </button>
+              </div>
+              <span class="field-error" data-error-for="password"></span>
+            </div>
+
+            <div class="field auth-field" data-field="confirm">
+              <label class="field-label" for="new-confirm">Confirm new password</label>
+              <input class="input" id="new-confirm" name="confirm" type="password" placeholder="Type it once more" autocomplete="new-password" />
+              <span class="field-error" data-error-for="confirm"></span>
+            </div>
+
+            <button class="btn btn-primary auth-submit" type="submit" id="recovery-btn">
+              <span data-submit-label>Save new password</span>
+              <span class="auth-spinner" hidden></span>
+            </button>
+          </form>
+
+          <p class="auth-alt"><a href="login.html">Back to sign in</a></p>
+        </section>
+
+        <!-- ================= already signed in ================= -->
+        <section data-auth-view="signedin" hidden>
+          <div class="auth-head">
+            <span class="auth-kicker">Signed in</span>
+            <h2>You're already signed in.</h2>
+            <p>Continue to your dashboard, or sign out to use a different account.</p>
+          </div>
+
+          <div class="auth-identity">
+            <div class="avatar" id="who-avatar">M</div>
+            <div>
+              <strong id="who-name">Friend</strong>
+              <span id="who-email">you@example.com</span>
+            </div>
+          </div>
+
+          <div class="auth-note is-ok" id="signed-note">
+            <span data-icon="sync" data-size="16"></span>
+            <div id="signed-note-copy">Checking sync…</div>
+          </div>
+
+          <div class="auth-form">
+            <a class="btn btn-primary auth-submit" href="dashboard.html">Continue to dashboard</a>
+            <button class="btn btn-ghost" type="button" id="signout-btn">Sign out</button>
+          </div>
+          <p class="auth-alt"><a href="index.html">Back to home</a></p>
+        </section>
+      </div>
+
+      <p class="auth-legal">
+        HabitFlow keeps your habits private. Accounts are optional and the tracker still works
+        entirely offline. See <a href="how-it-works.html">how it works</a>.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cloud.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

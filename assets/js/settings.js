@@ -22,7 +22,7 @@
     const pill = $("#save-state");
     pill.textContent = "Saved";
     setTimeout(() => {
-      pill.textContent = "Saved locally";
+      pill.textContent = "Saved";
     }, 1400);
   }
 
@@ -134,6 +134,104 @@
     HF.reset();
     window.location.href = "dashboard.html";
   });
+
+  /* ------------------------- account & sync ------------------------- */
+  function timeAgo(ms) {
+    if (!ms) return "";
+    const mins = Math.max(1, Math.round((Date.now() - ms) / 60000));
+    if (mins < 60) return `${mins} min${mins === 1 ? "" : "s"} ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    return `${Math.round(hours / 24)} day${Math.round(hours / 24) === 1 ? "" : "s"} ago`;
+  }
+
+  function renderAccount(status) {
+    const guest = $("#account-guest");
+    const box = $("#account-user");
+    const hint = $("#account-hint");
+    const switchLink = $("#account-switch-link");
+    if (!guest || !box) return;
+
+    if (!status || !status.user) {
+      guest.hidden = false;
+      box.hidden = true;
+      if (switchLink) switchLink.hidden = true;
+      if (hint) {
+        hint.textContent = status && status.configured
+          ? ""
+          : "Accounts are optional. Add Supabase keys in assets/js/config.js to turn on cross-device sync.";
+      }
+      return;
+    }
+
+    guest.hidden = true;
+    box.hidden = false;
+    if (switchLink) switchLink.hidden = false;
+
+    const display = status.user.name || String(status.user.email || "").split("@")[0] || "Friend";
+    $("#account-avatar").textContent = display.charAt(0).toUpperCase();
+    $("#account-name").textContent = display;
+    $("#account-email").textContent = status.user.email || "Signed in";
+
+    const cloud = status.mode === "cloud";
+    const mode = $("#account-mode");
+    mode.textContent = cloud ? "Cloud sync" : "This device";
+    mode.className = `pill ${cloud ? "pill--ok" : "pill--muted"}`;
+
+    const syncEl = $("#account-sync");
+    const syncBtn = $("#account-sync-btn");
+    if (cloud) {
+      syncBtn.hidden = false;
+      if (status.sync === "error") syncEl.textContent = "Sync issue — retry";
+      else if (status.sync === "syncing") syncEl.textContent = "Syncing…";
+      else if (status.syncedAt) syncEl.textContent = `Synced ${timeAgo(status.syncedAt)}`;
+      else syncEl.textContent = "Ready to sync";
+    } else {
+      syncBtn.hidden = true;
+      syncEl.textContent = "Saved in this browser";
+    }
+
+    if (hint) {
+      hint.textContent = cloud
+        ? "Changes save to the cloud automatically and new check-ins are pulled when you return to this tab."
+        : "Local account — stored in this browser only. Follow the README to connect Supabase for real cross-device sync.";
+    }
+  }
+
+  if (window.HFCloud) {
+    HFCloud.subscribe(renderAccount);
+
+    const syncBtn = $("#account-sync-btn");
+    if (syncBtn) {
+      syncBtn.addEventListener("click", async () => {
+        const label = syncBtn.innerHTML;
+        syncBtn.disabled = true;
+        syncBtn.textContent = "Syncing…";
+        try {
+          const result = await HFCloud.syncNow();
+          toast(result && result.pulled ? "Pulled the newest data from the cloud." : "Synced to the cloud.");
+        } catch (err) {
+          toast(err.message || "Sync failed. Check your connection.", "error");
+        } finally {
+          syncBtn.disabled = false;
+          syncBtn.innerHTML = label;
+          UI.hydrateIcons(syncBtn);
+        }
+      });
+    }
+
+    const signout = $("#account-signout");
+    if (signout) {
+      signout.addEventListener("click", async () => {
+        if (!window.confirm("Sign out of this account? Your habits stay on this device.")) return;
+        signout.disabled = true;
+        try {
+          await HFCloud.signOut();
+        } catch (err) {}
+        window.location.reload();
+      });
+    }
+  }
 
   renderStats();
 })();

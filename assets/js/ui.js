@@ -75,6 +75,16 @@
     "shield-check":
       '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/>',
     heart: '<path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/>',
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3.5 7 12 13 20.5 7"/>',
+    eye: '<path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.6"/>',
+    "eye-off": '<path d="M10.6 6.1A10.9 10.9 0 0 1 12 5.5c6.5 0 10 6.5 10 6.5a17.4 17.4 0 0 1-3 3.8M6.6 6.6C3.7 8.4 2 12 2 12s3.5 6.5 10 6.5a10.8 10.8 0 0 0 4.2-.8"/><line x1="3" y1="3" x2="21" y2="21"/>',
+    cloud: '<path d="M17.5 19a4.5 4.5 0 0 0 .5-9 6.5 6.5 0 0 0-12.6 1.5A4 4 0 0 0 6 19z"/>',
+    "cloud-off": '<path d="M17.5 19a4.5 4.5 0 0 0 2.6-8.2M15 5.6a6.5 6.5 0 0 0-9.6 5.9A4 4 0 0 0 6 19h8"/><line x1="3" y1="3" x2="21" y2="21"/>',
+    key: '<circle cx="7.5" cy="15.5" r="4.5"/><path d="m11 12 9-9"/><path d="m16.5 6.5 3 3"/><path d="m14 9 3 3"/>',
+    "log-out": '<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>',
+    "alert-circle": '<circle cx="12" cy="12" r="9"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="12" y1="16.5" x2="12" y2="16.51"/>',
+    "user-plus": '<circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/>',
+    sync: '<polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.5 9a9 9 0 0 1 14.8-3.4L23 10M1 14l4.7 4.4A9 9 0 0 0 20.5 15"/>',
     moon2: '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>'
   };
 
@@ -150,14 +160,14 @@
           <span class="brand-text">Habit<span>Flow</span></span>
         </a>
 
-        <div class="side-user">
+        <a class="side-user" href="settings.html" title="Account & sync">
           <div class="avatar">${initial}</div>
           <div class="side-user-meta">
             <strong>${escapeHTML(user.name || "Friend")}</strong>
-            <span>${user.pro ? "Pro member" : "Free plan"}</span>
+            <span data-sync-label>Local only</span>
           </div>
           ${user.pro ? '<span class="pro-dot" title="Pro">PRO</span>' : ""}
-        </div>
+        </a>
 
         <nav class="side-nav">
           ${NAV_GROUPS.map(
@@ -225,6 +235,26 @@
       btn.addEventListener("click", toggleTheme);
     });
     if (opts.tabbar === false) document.body.classList.add("no-tabbar");
+
+    if (window.HFCloud && window.HFCloud.subscribe) {
+      window.HFCloud.subscribe((status) => {
+        const label =
+          status.mode === "cloud"
+            ? status.sync === "error"
+              ? "Sync issue"
+              : "Cloud sync"
+            : status.mode === "local"
+              ? "This device"
+              : "Sign in to sync";
+        document.querySelectorAll("[data-sync-label]").forEach((el) => {
+          el.textContent = label;
+        });
+        document.querySelectorAll("a.side-user").forEach((link) => {
+          link.setAttribute("href", status.user ? "settings.html" : "login.html");
+          link.setAttribute("title", status.user ? "Account & sync" : "Sign in to sync your habits");
+        });
+      });
+    }
   }
 
   /* ------------------------- helpers ------------------------- */

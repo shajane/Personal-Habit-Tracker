@@ -27,7 +27,8 @@
     </nav>
 
     <div class="land-nav-actions">
-      <a class="land-btn" href="dashboard.html">Open my dashboard <span data-icon="arrow-right" data-size="15"></span></a>
+      <a class="land-btn land-btn--ghost" href="login.html">Sign in</a>
+      <a class="land-btn" href="signup.html">Create free account <span data-icon="arrow-right" data-size="15"></span></a>
     </div>
   </header>
 
@@ -41,18 +42,19 @@
       </h1>
       <p class="lede">
         A calm, honest habit tracker. Check in with one tap, protect the hours you need,
-        and watch the days add up. No accounts, no noise — just your streaks.
+        and watch the days add up. Start as a guest, or sync every streak across your phone and PC.
       </p>
 
       <div class="land-cta">
-        <a class="land-btn" href="dashboard.html">Start tracking free <span data-icon="arrow-right" data-size="16"></span></a>
-        <a class="land-btn land-btn--ghost" href="how-it-works.html">See how it works</a>
+        <a class="land-btn" href="signup.html">Create free account <span data-icon="arrow-right" data-size="16"></span></a>
+        <a class="land-btn land-btn--ghost" href="dashboard.html">Try the demo</a>
       </div>
+      <p class="land-mobile-signin">Already tracking? <a href="login.html">Sign in</a></p>
 
       <ul class="land-stats">
         <li><strong id="land-habits">6</strong><span>habits ready to track</span></li>
         <li><strong id="land-streak">24 days</strong><span>best streak on this device</span></li>
-        <li><strong>0</strong><span>accounts or cloud sync</span></li>
+        <li><strong>Sync</strong><span>optional across devices</span></li>
       </ul>
     </div>
 
@@ -265,15 +267,15 @@
         <h2>Designed for a phone.<br /><em>At home on a desktop.</em></h2>
         <p>
           The same app, two layouts: a bottom tab bar and full-width cards on mobile,
-          a sticky sidebar and a side rail on larger screens. Your data follows you
-          because it lives in the browser, not a server.
+          a sticky sidebar and a side rail on larger screens. Keep everything on your
+          device, or create a free account and let your streaks follow you.
         </p>
       </div>
       <ul class="band-points">
         <li><span class="p-ic" data-icon="check" data-size="14"></span> One-tap check-ins on any device</li>
         <li><span class="p-ic" data-icon="check" data-size="14"></span> Rest days that never punish you</li>
         <li><span class="p-ic" data-icon="check" data-size="14"></span> Badges based on your best streak</li>
-        <li><span class="p-ic" data-icon="check" data-size="14"></span> Everything stored locally</li>
+        <li><span class="p-ic" data-icon="check" data-size="14"></span> Local by default, cloud when you want</li>
       </ul>
     </div>
   </section>
@@ -292,12 +294,16 @@
         <a href="app-block.html">App block</a>
         <a href="how-it-works.html">How it works</a>
         <a href="settings.html">Settings</a>
+        <a href="login.html">Sign in</a>
+        <a href="signup.html">Create account</a>
       </div>
       <span>Built with HTML, CSS and vanilla JS.</span>
     </div>
   </footer>
 
   <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cloud.js"></script>
   <script src="assets/js/ui.js"></script>
   <script src="assets/js/landing.js"></script>
 </body>
