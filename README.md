@@ -56,6 +56,7 @@ assets/
   js/confirm.js        ← confirmation page: shows success + dashboard link
   js/store.js          ← data layer: habits, logs, streaks, badges, storage
   js/ui.js             ← icons, sidebar, mobile tab bar, rings, toasts, modals
+  js/loader.js         ← short branded splash shown on first paint
   js/dashboard.js
   js/insights.js
   js/badges.js
@@ -161,6 +162,8 @@ Want to start from a clean slate? **Settings → Reset demo data** rebuilds the 
 - **Badge tiers** — edit `BADGE_TIERS` in `assets/js/store.js`.
 - **Quotes** — edit the `QUOTES` array in `assets/js/dashboard.js`.
 - **App list** — edit `APPS` in `assets/js/appblock.js`.
+- **Splash timing** — edit `FIRST_MS`, `NEXT_MS` and `MAX_MS` at the top of `assets/js/loader.js`
+  (defaults: 1000 ms first page, 400 ms later pages, 2500 ms safety cap).
 
 ## Notes / limitations
 

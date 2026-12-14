@@ -5264,3 +5264,120 @@ details.faq-item p {
     scroll-behavior: auto !important;
   }
 }
+
+/* ------------------------- page loader ------------------------- */
+.hf-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 20000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background: var(--bg);
+  touch-action: none;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.hf-loader::before {
+  content: "";
+  position: absolute;
+  width: min(560px, 90vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--brand-ring) 0%, transparent 62%);
+  opacity: 0.55;
+}
+
+.hf-loader.is-done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.hf-loader-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.hf-loader-mark {
+  width: 58px;
+  height: 58px;
+  border-radius: 19px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background: linear-gradient(145deg, #18c997, #0a8c65);
+  box-shadow: 0 14px 30px rgba(18, 184, 134, 0.34);
+  animation: hfLoaderPulse 1.6s ease-in-out infinite;
+}
+
+.hf-loader-mark svg {
+  width: 26px;
+  height: 26px;
+}
+
+.hf-loader-word {
+  font-size: 1.28rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.hf-loader-word span {
+  color: var(--brand);
+}
+
+.hf-loader-bar {
+  width: 148px;
+  height: 4px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.hf-loader-bar i {
+  display: block;
+  width: 38%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+  animation: hfLoaderSlide 1.05s ease-in-out infinite;
+}
+
+.hf-loader-copy {
+  font-size: 0.76rem;
+  color: var(--muted);
+  letter-spacing: 0.01em;
+}
+
+@keyframes hfLoaderPulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.04);
+  }
+}
+
+@keyframes hfLoaderSlide {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(360%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hf-loader {
+    display: none !important;
+  }
+}
