@@ -2662,6 +2662,30 @@ textarea.input {
   color: var(--brand);
 }
 
+.custom-window {
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 13px;
+  border: 1px solid color-mix(in srgb, var(--brand) 26%, var(--line));
+  background: var(--surface-2);
+}
+
+.custom-window-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.custom-window-head strong {
+  font-size: 0.82rem;
+}
+
+.custom-window-head .pill {
+  font-size: 0.68rem;
+}
+
 .day-circles {
   display: flex;
   gap: 6px;

@@ -45,6 +45,23 @@
     return `${display}:${minute} ${suffix}`;
   }
 
+  const minutesOf = (value) => {
+    const [hour, minute] = String(value || "0:0").split(":").map(Number);
+    return hour * 60 + minute;
+  };
+
+  function customDuration() {
+    if (!block.custom.start || !block.custom.end) return "Not set";
+    const start = minutesOf(block.custom.start);
+    let end = minutesOf(block.custom.end);
+    if (start === end) return "Same time";
+    if (end < start) end += 24 * 60;
+    const mins = end - start;
+    const hours = Math.floor(mins / 60);
+    const rest = mins % 60;
+    return rest ? `${hours}h ${rest}m` : `${hours}h`;
+  }
+
   function windowLabel() {
     if (block.window === "custom") {
       return `${formatTime(block.custom.start)} – ${formatTime(block.custom.end)}`;
@@ -95,6 +112,7 @@
   }
 
   function stepSchedule() {
+    const custom = block.window === "custom";
     return `
       <section class="block-card">
         <h3>Protected time</h3>
@@ -105,23 +123,30 @@
               (key) => `
               <button class="window-opt ${block.window === key ? "is-active" : ""}" type="button" data-window="${key}">
                 <strong>${WINDOWS[key].label}</strong>
-                <span>${key === "custom" ? windowLabel() : WINDOWS[key].time}</span>
+                <span>${key === "custom" ? (custom ? windowLabel() : "Set your own") : WINDOWS[key].time}</span>
               </button>`
             )
             .join("")}
         </div>
 
         ${
-          block.window === "custom"
-            ? `<div class="field-row" style="margin-top: 12px">
-                 <div class="field" style="margin: 0">
-                   <label for="custom-start">Lock from</label>
-                   <input class="input" id="custom-start" type="time" value="${block.custom.start}" />
+          custom
+            ? `<div class="custom-window">
+                 <div class="custom-window-head">
+                   <strong>Custom window</strong>
+                   <span class="pill pill--muted" data-custom-duration>${customDuration()}</span>
                  </div>
-                 <div class="field" style="margin: 0">
-                   <label for="custom-until">Until</label>
-                   <input class="input" id="custom-until" type="time" value="${block.custom.end}" />
+                 <div class="field-row">
+                   <div class="field" style="margin: 0">
+                     <label for="custom-start">Lock from</label>
+                     <input class="input" id="custom-start" type="time" value="${block.custom.start}" />
+                   </div>
+                   <div class="field" style="margin: 0">
+                     <label for="custom-until">Until</label>
+                     <input class="input" id="custom-until" type="time" value="${block.custom.end}" />
+                   </div>
                  </div>
+                 <p class="tiny dim" style="margin-top: 9px">Overnight is fine — the end time can be the next morning.</p>
                </div>`
             : ""
         }
@@ -258,6 +283,10 @@
       block.window = windowBtn.dataset.window;
       save();
       renderAll();
+      if (block.window === "custom") {
+        const start = document.getElementById("custom-start");
+        if (start) start.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -311,6 +340,16 @@
         toast("Pick at least one app to block.", "error");
         return;
       }
+      if (block.window === "custom") {
+        if (!block.custom.start || !block.custom.end) {
+          toast("Set both a start and end time for your custom window.", "error");
+          return;
+        }
+        if (block.custom.start === block.custom.end) {
+          toast("Custom start and end times can't be the same.", "error");
+          return;
+        }
+      }
       block.active = true;
       save();
       renderAll();
@@ -325,6 +364,10 @@
         end: $("#custom-until").value
       };
       save();
+      const duration = document.querySelector("[data-custom-duration]");
+      if (duration) duration.textContent = customDuration();
+      const cardValue = document.querySelector('[data-window="custom"] span');
+      if (cardValue) cardValue.textContent = windowLabel();
       renderSummary();
     }
   });
