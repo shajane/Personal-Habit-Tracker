@@ -157,7 +157,7 @@
       <div class="modal-head">
         <div>
           <h3 id="add-title">Create a habit</h3>
-          <p>Small, repeatable, easy to check off.</p>
+          <p id="add-sub">Small, repeatable, easy to check off.</p>
         </div>
         <button class="icon-btn icon-btn--sm" type="button" data-close="modal-add" aria-label="Close"><span data-icon="close" data-size="18"></span></button>
       </div>
@@ -207,7 +207,18 @@
           <div class="icon-picker" id="icon-picker"></div>
         </div>
 
-        <button class="btn btn-primary btn-block" type="submit">Add habit</button>
+        <div class="habit-form-actions">
+          <button class="btn btn-primary btn-block" type="submit" id="habit-submit">Add habit</button>
+          <button class="btn btn-danger btn-block" type="button" id="habit-delete" hidden>Delete habit</button>
+        </div>
+
+        <div class="delete-confirm" id="habit-delete-confirm" hidden>
+          <p>Delete <strong id="habit-delete-name">this habit</strong> and all of its check-ins? This can’t be undone.</p>
+          <div class="delete-confirm-actions">
+            <button class="btn btn-ghost" type="button" id="habit-delete-cancel">Keep it</button>
+            <button class="btn btn-danger" type="button" id="habit-delete-yes">Delete</button>
+          </div>
+        </div>
       </form>
     </div>
   </div>

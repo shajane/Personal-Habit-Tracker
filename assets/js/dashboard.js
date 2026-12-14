@@ -35,6 +35,8 @@
     icon: "target"
   };
 
+  let editingId = null;
+
   const FORM_ICONS = ["target", "run", "dumbbell", "droplet", "phone-off", "lotus", "book", "heart", "sun", "moon", "flag", "zap", "shield", "clock"];
 
   /* ------------------------- helpers ------------------------- */
@@ -107,6 +109,7 @@
 
     const card = document.createElement("article");
     card.className = "habit" + (rest ? " is-rest" : "") + (done ? " is-done" : "");
+    card.setAttribute("data-habit-card", habit.id);
 
     const statusPill = rest
       ? '<span class="pill pill--rest">Rest day</span>'
@@ -142,6 +145,7 @@
         <div class="habit-title-row">
           <h3 class="habit-title">${escapeHTML(habit.title)}</h3>
           ${statusPill}
+          <button class="habit-edit" type="button" data-edit-habit="${habit.id}" aria-label="Edit ${escapeHTML(habit.title)}" title="Edit habit">${icon("gear", 14)}</button>
         </div>
         ${habit.note ? `<p class="habit-note">${escapeHTML(habit.note)}</p>` : ""}
         ${habit.target > 1 ? `<p class="habit-meta">${value} of ${habit.target} ${escapeHTML(habit.unit)} logged</p>` : ""}
@@ -183,10 +187,14 @@
 
       const card = document.createElement("article");
       card.className = "grid-card";
+      card.setAttribute("data-habit-card", habit.id);
       card.innerHTML = `
         <div class="grid-card-top">
           <div>
-            <h4>${escapeHTML(habit.title)}</h4>
+            <div class="grid-title-row">
+              <h4>${escapeHTML(habit.title)}</h4>
+              <button class="habit-edit" type="button" data-edit-habit="${habit.id}" aria-label="Edit ${escapeHTML(habit.title)}" title="Edit habit">${icon("gear", 14)}</button>
+            </div>
             <p class="sub">${done} of ${total} days done · ${scheduleLabel(habit)}</p>
           </div>
           ${
@@ -348,7 +356,7 @@
     UI.openModal("modal-review");
   }
 
-  /* ------------------------- add habit form ------------------------- */
+  /* ------------------------- add / edit habit form ------------------------- */
   function buildFormOptions() {
     $("#habit-category").innerHTML = HF.CATEGORIES.map((cat) => `<option value="${cat}">${cat}</option>`).join("");
 
@@ -363,6 +371,60 @@
     $("#icon-picker").innerHTML = FORM_ICONS.map(
       (name) => `<button type="button" class="icon-choice ${form.icon === name ? "is-active" : ""}" data-icon-choice="${name}" aria-label="${name}">${icon(name, 17)}</button>`
     ).join("");
+  }
+
+  function syncIntentChoice() {
+    $("#intent-choices").querySelectorAll(".choice").forEach((el) => {
+      el.classList.toggle("is-active", el.dataset.intent === form.intent);
+    });
+  }
+
+  function resetAddForm() {
+    editingId = null;
+    form.intent = "Build a Habit";
+    form.days = [0, 1, 2, 3, 4, 5, 6];
+    form.color = HF.PALETTE[0];
+    form.icon = "target";
+
+    $("#habit-form").reset();
+    $("#habit-target").value = 1;
+    $("#add-title").textContent = "Create a habit";
+    $("#add-sub").textContent = "Small, repeatable, easy to check off.";
+    $("#habit-submit").textContent = "Add habit";
+    $("#habit-delete").hidden = true;
+    $("#habit-delete-confirm").hidden = true;
+
+    buildFormOptions();
+    syncIntentChoice();
+    $("#habit-category").value = "GENERAL";
+  }
+
+  function openEditor(id) {
+    const habit = HF.habit(id);
+    if (!habit) return;
+
+    editingId = habit.id;
+    form.intent = habit.intent || (habit.type === "quit" ? "Quit a Habit" : "Build a Habit");
+    form.days = HF.scheduleOf(habit).slice();
+    form.color = habit.color || HF.PALETTE[0];
+    form.icon = habit.icon || "target";
+
+    buildFormOptions();
+    syncIntentChoice();
+
+    $("#habit-title").value = habit.title || "";
+    $("#habit-note").value = habit.note || "";
+    $("#habit-category").value = habit.category || "GENERAL";
+    $("#habit-target").value = habit.target || 1;
+
+    $("#add-title").textContent = "Edit habit";
+    $("#add-sub").textContent = "Adjust the details, schedule or style.";
+    $("#habit-submit").textContent = "Save changes";
+    $("#habit-delete").hidden = false;
+    $("#habit-delete-confirm").hidden = true;
+    $("#habit-delete-name").textContent = habit.title || "this habit";
+
+    UI.openModal("modal-add");
   }
 
   function bindForm() {
@@ -406,31 +468,59 @@
       const title = $("#habit-title").value.trim();
       if (!title) return;
 
-      const created = HF.addHabit({
+      const target = Math.max(1, Math.min(50, Number($("#habit-target").value) || 1));
+      const payload = {
         title,
         note: $("#habit-note").value.trim(),
         intent: form.intent,
         category: $("#habit-category").value,
-        target: Math.max(1, Math.min(50, Number($("#habit-target").value) || 1)),
-        unit: Number($("#habit-target").value) > 1 ? "times" : "check",
+        target,
+        unit: target > 1 ? "times" : "check",
         color: form.color,
         icon: form.icon,
         type: form.intent === "Quit a Habit" ? "quit" : "good",
-        activeDays: form.days.slice().sort((a, b) => a - b),
-        logs: {}
-      });
+        activeDays: form.days.slice().sort((a, b) => a - b)
+      };
 
-      event.target.reset();
-      $("#habit-category").value = "GENERAL";
-      $("#habit-target").value = 1;
-      form.intent = "Build a Habit";
-      $("#intent-choices").querySelectorAll(".choice").forEach((el, index) => el.classList.toggle("is-active", index === 0));
+      if (editingId) {
+        HF.updateHabit(editingId, payload);
+        editingId = null;
+        UI.closeModal("modal-add");
+        renderAll();
+        toast(`${title} updated.`);
+        return;
+      }
 
+      const created = HF.addHabit(Object.assign({ logs: {} }, payload));
+      resetAddForm();
       UI.closeModal("modal-add");
       selectedDate = HF.today();
       stripOffset = defaultStripOffset();
       renderAll();
       toast(`${created.title} added — let's build it.`);
+    });
+
+    $("#habit-delete").addEventListener("click", () => {
+      $("#habit-delete").hidden = true;
+      $("#habit-delete-confirm").hidden = false;
+      $("#habit-delete-cancel").focus();
+    });
+
+    $("#habit-delete-cancel").addEventListener("click", () => {
+      $("#habit-delete-confirm").hidden = true;
+      $("#habit-delete").hidden = false;
+      $("#habit-delete").focus();
+    });
+
+    $("#habit-delete-yes").addEventListener("click", () => {
+      if (!editingId) return;
+      const habit = HF.habit(editingId);
+      if (!habit) return;
+      HF.removeHabit(editingId);
+      editingId = null;
+      UI.closeModal("modal-add");
+      renderAll();
+      toast(`${habit.title} deleted.`);
     });
   }
 
@@ -446,20 +536,40 @@
   });
 
   $("#habits").addEventListener("click", (event) => {
-    const btn = event.target.closest("[data-step]");
-    if (!btn) return;
-    if (selectedDate !== HF.today()) {
-      toast("Check-ins only happen on the day itself.", "error");
+    const editBtn = event.target.closest("[data-edit-habit]");
+    if (editBtn) {
+      event.preventDefault();
+      openEditor(editBtn.getAttribute("data-edit-habit"));
       return;
     }
-    const habit = HF.habit(btn.dataset.id);
-    const before = HF.count(habit, selectedDate);
-    HF.increment(btn.dataset.id, selectedDate, Number(btn.dataset.step));
-    const after = HF.count(habit, selectedDate);
-    renderAll();
-    if (after >= habit.target && before < habit.target) {
-      toast(`${habit.title} complete — streak ${HF.streak(habit)} days.`);
+
+    const btn = event.target.closest("[data-step]");
+    if (btn) {
+      if (selectedDate !== HF.today()) {
+        toast("Check-ins only happen on the day itself.", "error");
+        return;
+      }
+      const habit = HF.habit(btn.dataset.id);
+      const before = HF.count(habit, selectedDate);
+      HF.increment(btn.dataset.id, selectedDate, Number(btn.dataset.step));
+      const after = HF.count(habit, selectedDate);
+      renderAll();
+      if (after >= habit.target && before < habit.target) {
+        toast(`${habit.title} complete — streak ${HF.streak(habit)} days.`);
+      }
+      return;
     }
+
+    const card = event.target.closest("[data-habit-card]");
+    if (card && !event.target.closest("a, input, select, label")) {
+      openEditor(card.getAttribute("data-habit-card"));
+    }
+  });
+
+  /* reset the shared form whenever the add button opens the modal */
+  document.addEventListener("click", (event) => {
+    const trigger = event.target.closest && event.target.closest('[data-open="modal-add"]');
+    if (trigger) resetAddForm();
   });
 
   $("#layout-cards").addEventListener("click", () => setLayout("cards"));
@@ -496,7 +606,7 @@
     document.querySelector(".banners").classList.add("is-single");
   }
 
-  buildFormOptions();
+  resetAddForm();
   bindForm();
   renderAll();
 })();
