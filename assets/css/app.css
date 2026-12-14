@@ -4348,6 +4348,17 @@ details.faq-item p {
   }
 }
 
+/* Confirmation landing: single centred column, no brand panel. */
+.auth-shell--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.auth-shell--single .auth-main {
+  width: 100%;
+  max-width: 660px;
+  margin: 0 auto;
+}
+
 .auth-brand {
   position: relative;
   overflow: hidden;

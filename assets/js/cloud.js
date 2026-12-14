@@ -142,6 +142,30 @@
     return email ? email.split("@")[0] : "";
   }
 
+  function parseLogTime(key) {
+    const parts = String(key).split("-").map(Number);
+    if (parts.length !== 3 || parts.some((n) => !isFinite(n))) return 0;
+    return new Date(parts[0], parts[1] - 1, parts[2], 12, 0, 0, 0).getTime();
+  }
+
+  /* True when a state still carries the demo history: either it is marked
+     as demo, or it has check-ins dated before the account even existed. */
+  function isInheritedDemo(data) {
+    if (!data) return false;
+    if (data.demo === true) return true;
+    if (data.demo === false) return false;
+    const born = Date.parse((cloudSession && cloudSession.user && cloudSession.user.created_at) || "");
+    if (!born) return false;
+    const cutoff = born - 2 * 24 * 60 * 60 * 1000;
+    const habits = Array.isArray(data.habits) ? data.habits : [];
+    return habits.some((habit) =>
+      Object.keys((habit && habit.logs) || {}).some((key) => {
+        const t = parseLogTime(key);
+        return t > 0 && t < cutoff;
+      })
+    );
+  }
+
   /* Keep the tracked profile name in step with the signed-in account.
      Only replaces the untouched demo name so real renames survive. */
   function alignAccountName() {
@@ -383,6 +407,15 @@
   }
 
   /* ------------------------- cloud accounts ------------------------- */
+  function confirmUrl() {
+    if (!(window.location.protocol === "http:" || window.location.protocol === "https:")) return undefined;
+    try {
+      return new URL("confirmed.html", window.location.href).href;
+    } catch (err) {
+      return undefined;
+    }
+  }
+
   async function cloudSignUp(name, email, password) {
     captureGuestState();
     await init();
@@ -390,7 +423,7 @@
     const result = await sb.auth.signUp({
       email,
       password,
-      options: { data: { name } }
+      options: { data: { name }, emailRedirectTo: confirmUrl() }
     });
     if (result.error) throw new Error(friendlyError(result.error.message));
 
@@ -428,15 +461,16 @@
 
   async function syncAfterSignIn() {
     const pulled = await pull({ force: true, silent: true });
+    let seeded = false;
     /* A brand-new account (no cloud row yet) starts at zero progress
        instead of inheriting the demo history. */
-    if (!pulled.error && pulled.empty && window.HF.state.demo) startFresh();
+    if (!pulled.error && isInheritedDemo(window.HF.state)) seeded = startFresh();
     const renamed = alignAccountName();
     if (pulled.error) {
       setSync("error", friendlyError(pulled.error));
       return;
     }
-    if (pulled.empty || renamed) {
+    if (pulled.empty || seeded || renamed) {
       const pushed = await pushState({ silent: true });
       if (pushed.error) return;
     }
@@ -523,12 +557,13 @@
   async function syncOnLoad() {
     const result = await pull();
     let seeded = false;
-    /* First load of a new account: clear the demo history before syncing. */
-    if (!result.error && result.empty && window.HF.state.demo) seeded = startFresh();
+    /* First load of a new account: clear demo history before syncing,
+       even if an earlier version already pushed that history to the row. */
+    if (!result.error && isInheritedDemo(window.HF.state)) seeded = startFresh();
     const renamed = alignAccountName();
     /* No cloud row yet? Create it from this device so a first sign-in
        always lands somewhere (and retries after the table was created). */
-    if (!result.error && (result.empty || renamed)) await pushState({ silent: true });
+    if (!result.error && (result.empty || seeded || renamed)) await pushState({ silent: true });
     if ((result.changed || seeded || renamed) && !document.body.classList.contains("auth-body")) {
       window.location.reload();
     }

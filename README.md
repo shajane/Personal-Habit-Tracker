@@ -39,6 +39,7 @@ phones and tablets, and habit cards or a compact grid on the dashboard.
 index.html
 signup.html
 login.html
+confirmed.html         ← email-confirmation landing page
 dashboard.html
 insights.html
 badges.html
@@ -52,6 +53,7 @@ assets/
   js/config.js         ← paste your Supabase URL + anon key here
   js/cloud.js          ← accounts, session handling and cross-device sync
   js/auth.js           ← login / sign-up / reset form behaviour
+  js/confirm.js        ← confirmation page: shows success + dashboard link
   js/store.js          ← data layer: habits, logs, streaks, badges, storage
   js/ui.js             ← icons, sidebar, mobile tab bar, rings, toasts, modals
   js/dashboard.js
@@ -114,7 +116,11 @@ security keeps every account private. Never put the `service_role` (secret) key 
 - Cloud email links need an `http://` or `https://` address — use Live Server or the deployed
   site while testing confirmation and recovery. Device-only accounts work from `file://` too.
 - Supabase enables email confirmation by default. New users see a “check your inbox” screen.
-  Confirm the email, then sign in.
+  The link opens `confirmed.html`, which confirms the address, signs the person in
+  automatically and shows a direct **Open my dashboard** button — no second login.
+- Add **`confirmed.html`** to **Authentication → URL Configuration → Redirect URLs** (or allow
+  your whole site URL, e.g. `https://yourname.github.io/Personal-Habit-Tracker/**`). If the URL
+  isn't allowed, Supabase falls back to the Site URL and still signs the user in.
 - For quick local testing you can turn confirmation off in
   **Authentication → Providers → Email**.
 - Set **Authentication → URL Configuration → Site URL** to your deployed site (for example

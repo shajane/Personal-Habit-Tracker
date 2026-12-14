@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Your HabitFlow email is confirmed. Open your dashboard and keep tracking." />
+  <title>Email confirmed · HabitFlow</title>
+  <script>
+    try {
+      var saved = JSON.parse(localStorage.getItem("habitflow.v1"));
+      if (saved && saved.user && saved.user.theme) document.documentElement.dataset.theme = saved.user.theme;
+    } catch (e) {}
+    /* Supabase may clean the URL before the scripts run, so keep a copy. */
+    window.__hfLink = String(window.location.hash || "") + String(window.location.search || "");
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#0d1015" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="auth-body" data-auth-page="confirmed">
+  <div class="auth-shell auth-shell--single">
+    <main class="auth-main">
+      <div class="auth-top">
+        <a class="auth-back" href="index.html">
+          <span data-icon="arrow-left" data-size="16"></span> Back to home
+        </a>
+        <button class="auth-theme" type="button" data-theme-toggle aria-label="Toggle dark mode">
+          <span data-icon="moon2" data-size="17"></span>
+        </button>
+      </div>
+
+      <div class="auth-card">
+        <!-- ================= checking ================= -->
+        <section data-confirm-view="checking">
+          <div class="auth-head">
+            <span class="auth-kicker">One moment</span>
+            <h2>Confirming your email…</h2>
+            <p>Hang on while we finish setting up your account.</p>
+          </div>
+          <div class="auth-note" style="margin-top: 18px">
+            <span data-icon="sync" data-size="16"></span>
+            <div>Verifying the link from your inbox.</div>
+          </div>
+        </section>
+
+        <!-- ================= success ================= -->
+        <section data-confirm-view="success" hidden>
+          <div class="auth-done">
+            <span class="auth-done-icon" data-icon="check" data-size="26"></span>
+            <strong>Email confirmed<span id="confirm-name"></span></strong>
+            <p>
+              You're signed in as <strong id="confirm-email">your account</strong>. No need to log in
+              again — open your dashboard and pick up right where you left off.
+            </p>
+            <div class="auth-done-actions">
+              <a class="btn btn-primary" href="dashboard.html">Open my dashboard</a>
+            </div>
+          </div>
+          <p class="auth-alt">Wrong account? <a href="login.html">Switch account</a></p>
+        </section>
+
+        <!-- ================= error ================= -->
+        <section data-confirm-view="error" hidden>
+          <div class="auth-head">
+            <span class="auth-kicker">Link problem</span>
+            <h2>We couldn't confirm that link.</h2>
+            <p id="confirm-error-text">
+              It may have expired, or it was already opened. Sign in to check your account.
+            </p>
+          </div>
+          <div class="auth-form">
+            <a class="btn btn-primary auth-submit" href="login.html">Go to sign in</a>
+            <a class="btn btn-ghost" href="signup.html">Create a new account</a>
+          </div>
+          <p class="auth-alt"><a href="index.html">Back to home</a></p>
+        </section>
+
+        <!-- ================= nothing to confirm ================= -->
+        <section data-confirm-view="idle" hidden>
+          <div class="auth-head">
+            <span class="auth-kicker">Confirm your email</span>
+            <h2>Open the link from your inbox.</h2>
+            <p>
+              This page is where confirmation emails land. If you already confirmed your address,
+              just sign in to continue.
+            </p>
+          </div>
+          <div class="auth-form">
+            <a class="btn btn-primary auth-submit" href="login.html">Sign in</a>
+            <a class="btn btn-ghost" href="signup.html">Create an account</a>
+          </div>
+          <p class="auth-alt"><a href="index.html">Back to home</a></p>
+        </section>
+      </div>
+
+      <p class="auth-legal">
+        HabitFlow keeps your habits private. Accounts are optional and the tracker still works
+        entirely offline. See <a href="how-it-works.html">how it works</a>.
+      </p>
+    </main>
+  </div>
+
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/cloud.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/confirm.js"></script>
+</body>
+</html>
