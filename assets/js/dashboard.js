@@ -190,7 +190,6 @@
       const card = document.createElement("article");
       card.className = "grid-card";
       card.setAttribute("data-habit-card", habit.id);
-      card.style.setProperty("--heat", habit.color || HF.PALETTE[0]);
       card.style.setProperty("--habit-color", habit.color || HF.PALETTE[0]);
       card.innerHTML = `
         <div class="grid-card-top">
@@ -228,9 +227,9 @@
           <span>Days done: <strong>${done}/${total}</strong></span>
           <span class="dotes">
             <span class="sw"></span>
-            <span class="sw" style="background: color-mix(in srgb, var(--heat, var(--brand)) 30%, var(--surface-3))"></span>
-            <span class="sw" style="background: color-mix(in srgb, var(--heat, var(--brand)) 60%, var(--surface-3))"></span>
-            <span class="sw" style="background: var(--heat, var(--brand))"></span>
+            <span class="sw" style="background: color-mix(in srgb, var(--brand) 30%, var(--surface-3))"></span>
+            <span class="sw" style="background: color-mix(in srgb, var(--brand) 60%, var(--surface-3))"></span>
+            <span class="sw" style="background: var(--brand)"></span>
           </span>
         </div>
       `;

@@ -1354,16 +1354,16 @@ a.side-user:hover {
 }
 
 .heat .l1 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 24%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 24%, var(--surface-3));
 }
 .heat .l2 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 44%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 44%, var(--surface-3));
 }
 .heat .l3 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 68%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 68%, var(--surface-3));
 }
 .heat .l4 {
-  background: var(--heat, var(--brand));
+  background: var(--brand);
 }
 .heat .future {
   background: transparent;
@@ -2113,16 +2113,16 @@ textarea.input {
 }
 
 .heat-legend .sw.l1 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 24%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 24%, var(--surface-3));
 }
 .heat-legend .sw.l2 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 44%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 44%, var(--surface-3));
 }
 .heat-legend .sw.l3 {
-  background: color-mix(in srgb, var(--heat, var(--brand)) 68%, var(--surface-3));
+  background: color-mix(in srgb, var(--brand) 68%, var(--surface-3));
 }
 .heat-legend .sw.l4 {
-  background: var(--heat, var(--brand));
+  background: var(--brand);
 }
 
 .month-row {

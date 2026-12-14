@@ -14,7 +14,7 @@ that browser.
 | `signup.html` | Create an account (cloud sync or device-only fallback) |
 | `login.html` | Sign in, forgot password, and the password-recovery form |
 | `dashboard.html` | Daily habits dashboard: date strip, motivation, week review, habit cards / grid |
-| `insights.html` | 7 / 30 / 90 day stats, an overall + per-habit view, and a colour-coded 13-week heatmap |
+| `insights.html` | 7 / 30 / 90 day stats, an overall + per-habit view, and a GitHub-style 13-week heatmap |
 | `badges.html` | Streak medals — Flint, Ember, Spark, Kin, Blaze, Onyx |
 | `focus.html` | Focus timer with 15/25/45/60 minute presets and a session log |
 | `app-block.html` | Doomscrolling block setup: apps, protected window, days, type |

@@ -248,7 +248,6 @@
     const habit = overall ? null : selectedHabit();
     const wrap = $("#heatmap");
     const months = $("#month-row");
-    const panel = document.querySelector(".heatmap-panel");
 
     if (!overall && !habit) {
       wrap.innerHTML = "";
@@ -257,10 +256,6 @@
     }
 
     const cells = overall ? overallContribution(13).cells : HF.contribution(habit, 13).cells;
-    if (panel) {
-      if (overall) panel.style.removeProperty("--heat");
-      else panel.style.setProperty("--heat", habit.color || HF.PALETTE[0]);
-    }
 
     wrap.innerHTML = cells
       .map((cell) => {
