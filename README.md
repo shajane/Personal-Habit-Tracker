@@ -78,9 +78,10 @@ static and keeps working on GitHub Pages.
 2. Open **SQL Editor**, paste the contents of `supabase/schema.sql`, and run it.
    This creates the `habitflow_states` table and locks it down so each user can only
    read and write their own row.
-3. Open **Project Settings → API** and copy:
-   - **Project URL**
-   - **anon public** key
+3. Open **Project Settings → API Keys** and copy:
+   - **Project URL** (looks like `https://<ref>.supabase.co`)
+   - the **anon public** key — on newer projects this is called the
+     **publishable** key (`sb_publishable_…`). Both work.
 
 ### 2. Paste the keys
 
@@ -94,8 +95,8 @@ window.HF_CONFIG = {
 };
 ```
 
-Commit and push that file. The **anon** key is designed to be public — row-level security
-keeps every account private. Never put the `service_role` key in the front end.
+Commit and push that file. The **anon/publishable** key is designed to be public — row-level
+security keeps every account private. Never put the `service_role` (secret) key in the front end.
 
 ### 3. Try it
 

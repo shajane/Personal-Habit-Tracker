@@ -14,7 +14,9 @@
    own row. Never put the service_role key in this file.
    ========================================================= */
 window.HF_CONFIG = {
-  supabaseUrl: "",
-  supabaseAnonKey: "",
+  supabaseUrl: "https://mhxxdncadyehtlknazad.supabase.co",
+  // Public "publishable" / anon key — safe to ship in the browser.
+  // Do NOT put the secret / service_role key here.
+  supabaseAnonKey: "sb_publishable_nhSgA759Urth6fmmncDRBg_7vAjMfbM",
   table: "habitflow_states"
 };

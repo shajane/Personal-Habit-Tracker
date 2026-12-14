@@ -18,7 +18,7 @@
   const CFG = window.HF_CONFIG || {};
   const CLOUD_ON = Boolean(CFG.supabaseUrl && CFG.supabaseAnonKey);
   const TABLE = CFG.table || "habitflow_states";
-  const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";
+  const SUPABASE_CDN = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js";
 
   const LOCAL_SESSION_KEY = "habitflow.localSession.v1";
   const ACCOUNTS_KEY = "habitflow.accounts.v1";
