@@ -5,7 +5,7 @@
   "use strict";
 
   const $ = (sel) => document.querySelector(sel);
-  const { icon, escapeHTML, toast } = UI;
+  const { icon, escapeHTML, toast, inkFor } = UI;
 
   UI.initChrome("focus");
 
@@ -147,12 +147,13 @@
       return;
     }
     wrap.innerHTML = HF.habits()
-      .map(
-        (habit) => `
-        <button type="button" class="chip ${habit.id === habitId ? "is-active" : ""}" data-habit="${habit.id}">
+      .map((habit) => {
+        const color = habit.color || HF.PALETTE[0];
+        return `
+        <button type="button" class="chip ${habit.id === habitId ? "is-active" : ""}" data-habit="${habit.id}" style="--habit-color:${color};--habit-ink:${inkFor(color)}">
           ${escapeHTML(habit.title)}
-        </button>`
-      )
+        </button>`;
+      })
       .join("");
   }
 

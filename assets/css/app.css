@@ -1226,13 +1226,13 @@ a.side-user:hover {
 }
 
 .step--plus {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
+  background: var(--habit-color, var(--brand));
+  border-color: var(--habit-color, var(--brand));
+  color: var(--habit-ink, #fff);
 }
 
 .step--plus:hover:not(:disabled) {
-  background: var(--brand-2);
+  filter: brightness(1.08);
 }
 
 .step:disabled {
@@ -1354,16 +1354,16 @@ a.side-user:hover {
 }
 
 .heat .l1 {
-  background: color-mix(in srgb, var(--brand) 24%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 24%, var(--surface-3));
 }
 .heat .l2 {
-  background: color-mix(in srgb, var(--brand) 44%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 44%, var(--surface-3));
 }
 .heat .l3 {
-  background: color-mix(in srgb, var(--brand) 68%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 68%, var(--surface-3));
 }
 .heat .l4 {
-  background: var(--brand);
+  background: var(--heat, var(--brand));
 }
 .heat .future {
   background: transparent;
@@ -1863,6 +1863,11 @@ textarea.input {
   border: 1px solid var(--line);
 }
 
+.stat-card--overall {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--brand) 12%, var(--surface)), var(--surface) 70%);
+  border-color: color-mix(in srgb, var(--brand) 34%, var(--line));
+}
+
 .stat-card .stat-top {
   display: flex;
   align-items: center;
@@ -1908,10 +1913,20 @@ textarea.input {
   margin: 10px 0 12px;
 }
 
-.search-box .ic {
+.search-box .search-icon {
   position: absolute;
   left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
   color: var(--dim);
+  pointer-events: none;
+}
+
+.search-box .search-icon .ic {
+  width: 17px;
+  height: 17px;
 }
 
 .search-box .input {
@@ -1942,22 +1957,42 @@ textarea.input {
   font-size: 0.78rem;
   font-weight: 600;
   white-space: nowrap;
+  --habit-color: var(--brand);
+  --habit-ink: #fff;
   transition: all 0.15s;
 }
 
 .chip:hover {
   color: var(--text);
-  border-color: var(--dim);
+  border-color: color-mix(in srgb, var(--habit-color) 55%, var(--line));
 }
 
 .chip.is-active {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: #fff;
+  background: var(--habit-color);
+  border-color: var(--habit-color);
+  color: var(--habit-ink);
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--habit-color) 28%, transparent);
 }
 
 .chip .ic {
-  opacity: 0.85;
+  color: var(--habit-color);
+  opacity: 0.95;
+}
+
+.chip.is-active .ic {
+  color: inherit;
+  opacity: 1;
+}
+
+.chip--overall {
+  font-weight: 700;
+}
+
+.chip--overall.is-active {
+  background: linear-gradient(135deg, var(--brand), var(--brand-2));
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 32%, transparent);
 }
 
 .detail-card {
@@ -2078,16 +2113,16 @@ textarea.input {
 }
 
 .heat-legend .sw.l1 {
-  background: color-mix(in srgb, var(--brand) 24%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 24%, var(--surface-3));
 }
 .heat-legend .sw.l2 {
-  background: color-mix(in srgb, var(--brand) 44%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 44%, var(--surface-3));
 }
 .heat-legend .sw.l3 {
-  background: color-mix(in srgb, var(--brand) 68%, var(--surface-3));
+  background: color-mix(in srgb, var(--heat, var(--brand)) 68%, var(--surface-3));
 }
 .heat-legend .sw.l4 {
-  background: var(--brand);
+  background: var(--heat, var(--brand));
 }
 
 .month-row {

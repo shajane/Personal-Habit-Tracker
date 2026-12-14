@@ -258,6 +258,16 @@
   }
 
   /* ------------------------- helpers ------------------------- */
+  function inkFor(hex) {
+    const m = /^#?([0-9a-f]{6})$/i.exec(String(hex || ""));
+    if (!m) return "#ffffff";
+    const n = parseInt(m[1], 16);
+    const r = (n >> 16) & 255;
+    const g = (n >> 8) & 255;
+    const b = n & 255;
+    return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? "#0b1116" : "#ffffff";
+  }
+
   function escapeHTML(value) {
     return String(value == null ? "" : value).replace(/[&<>"']/g, (c) => {
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
@@ -370,6 +380,7 @@
   const UI = {
     icon,
     ring,
+    inkFor,
     escapeHTML,
     initChrome,
     hydrateIcons,

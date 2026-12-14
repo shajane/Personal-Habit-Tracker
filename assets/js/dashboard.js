@@ -5,7 +5,7 @@
   "use strict";
 
   const $ = (sel, root) => (root || document).querySelector(sel);
-  const { icon, ring, escapeHTML, toast } = UI;
+  const { icon, ring, escapeHTML, toast, inkFor } = UI;
 
   UI.initChrome("dashboard");
 
@@ -110,6 +110,8 @@
     const card = document.createElement("article");
     card.className = "habit" + (rest ? " is-rest" : "") + (done ? " is-done" : "");
     card.setAttribute("data-habit-card", habit.id);
+    card.style.setProperty("--habit-color", habit.color || HF.PALETTE[0]);
+    card.style.setProperty("--habit-ink", inkFor(habit.color));
 
     const statusPill = rest
       ? '<span class="pill pill--rest">Rest day</span>'
@@ -119,7 +121,7 @@
 
     const ringColor = rest ? "var(--dim)" : habit.color;
     const ringLabel = `
-      <span class="ring-ic" style="${done ? `color:${habit.color}` : ""}">${icon(habit.icon, 17)}</span>
+      <span class="ring-ic" style="color:${habit.color || "var(--muted)"}">${icon(habit.icon, 17)}</span>
       <span>${value}/${habit.target}</span>`;
 
     let actions = "";
@@ -188,6 +190,8 @@
       const card = document.createElement("article");
       card.className = "grid-card";
       card.setAttribute("data-habit-card", habit.id);
+      card.style.setProperty("--heat", habit.color || HF.PALETTE[0]);
+      card.style.setProperty("--habit-color", habit.color || HF.PALETTE[0]);
       card.innerHTML = `
         <div class="grid-card-top">
           <div>
@@ -224,9 +228,9 @@
           <span>Days done: <strong>${done}/${total}</strong></span>
           <span class="dotes">
             <span class="sw"></span>
-            <span class="sw" style="background: color-mix(in srgb, var(--brand) 30%, var(--surface-3))"></span>
-            <span class="sw" style="background: color-mix(in srgb, var(--brand) 60%, var(--surface-3))"></span>
-            <span class="sw" style="background: var(--brand)"></span>
+            <span class="sw" style="background: color-mix(in srgb, var(--heat, var(--brand)) 30%, var(--surface-3))"></span>
+            <span class="sw" style="background: color-mix(in srgb, var(--heat, var(--brand)) 60%, var(--surface-3))"></span>
+            <span class="sw" style="background: var(--heat, var(--brand))"></span>
           </span>
         </div>
       `;

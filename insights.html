@@ -59,13 +59,14 @@
             <p class="stat-foot" id="quit-foot">0 of 0 days</p>
           </article>
 
-          <article class="stat-card">
+          <article class="stat-card stat-card--overall">
             <div class="stat-top">
-              <span>Total habits</span>
-              <span class="ic muted" data-icon="layers" data-size="16"></span>
+              <span>Overall <b id="overall-count">(0)</b></span>
+              <span class="ic" style="color: var(--brand)" data-icon="layers" data-size="16"></span>
             </div>
-            <p class="stat-value" id="total-habits">0</p>
-            <p class="stat-foot" id="total-foot">Best streak 0 days</p>
+            <p class="stat-value" id="overall-pct">0%</p>
+            <div class="progress"><span id="overall-bar" style="width: 0%"></span></div>
+            <p class="stat-foot" id="total-foot">0 habits · best streak 0 days</p>
           </article>
         </div>
 
@@ -76,7 +77,7 @@
           </div>
 
           <div class="search-box">
-            <span data-icon="search" data-size="17"></span>
+            <span class="search-icon" data-icon="search" data-size="17"></span>
             <input class="input" id="habit-search" type="search" placeholder="Search or pick a habit" autocomplete="off" aria-label="Search habits" />
           </div>
 
