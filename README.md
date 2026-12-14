@@ -101,7 +101,9 @@ security keeps every account private. Never put the `service_role` (secret) key 
 ### 3. Try it
 
 - Open **`signup.html`**, create an account, then sign in on a second device with the same
-  email and password. Habits, check-ins, badges, block settings and the focus log follow you.
+  email and password. A new account starts with the starter habits but **no history**, so the
+  dashboard begins at 0% and every streak, badge and stat is earned from your own check-ins.
+  Habits, check-ins, badges, block settings and the focus log then follow you across devices.
 - **Settings → Account & sync → Sync now** forces an immediate pull/push.
 - Supabase watches the tab: when you come back to it, newer cloud data is pulled automatically.
 - The auth note on the sign-up/login pages tells you which mode is active. With no keys,

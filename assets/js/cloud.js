@@ -37,6 +37,7 @@
   let pushTimer = null;
   let watchersStarted = false;
   let lastAuthEvent = "";
+  let nameTimer = null;
 
   const statusListeners = new Set();
   const authListeners = new Set();
@@ -124,14 +125,72 @@
     return `fnv${(hash >>> 0).toString(16)}`;
   }
 
+  /* Names that came from the demo seed rather than the person. If the
+     profile still has one of these, the account name may replace it. */
+  const PLACEHOLDER_NAMES = ["", "mary", "friend", "user"];
+
+  function isPlaceholderName(value) {
+    return PLACEHOLDER_NAMES.indexOf(String(value || "").trim().toLowerCase()) !== -1;
+  }
+
+  function accountName() {
+    if (!cloudSession || !cloudSession.user) return "";
+    const meta = cloudSession.user.user_metadata || {};
+    const fromMeta = String(meta.name || "").trim();
+    if (fromMeta) return fromMeta;
+    const email = String(cloudSession.user.email || "");
+    return email ? email.split("@")[0] : "";
+  }
+
+  /* Keep the tracked profile name in step with the signed-in account.
+     Only replaces the untouched demo name so real renames survive. */
+  function alignAccountName() {
+    if (!cloudSession) return false;
+    const name = accountName();
+    if (!name) return false;
+    const current = String(window.HF.state.user.name || "").trim();
+    if (current === name || !isPlaceholderName(current)) return false;
+    window.HF.state.user.name = name;
+    suppress = true;
+    try {
+      window.HF.save();
+    } finally {
+      suppress = false;
+    }
+    return true;
+  }
+
+  /* A brand-new account starts at zero: starter habits, no history.
+     Appearance/preferences already chosen by the guest are kept. */
+  function startFresh(name) {
+    if (!window.HF || typeof window.HF.freshState !== "function") return false;
+    const prev = (window.HF.state && window.HF.state.user) || {};
+    const next = window.HF.freshState(name || accountName());
+    next.user.theme = prev.theme === "light" ? "light" : "dark";
+    if (typeof prev.weekStart === "number") next.user.weekStart = prev.weekStart;
+    next.user.reminders = prev.reminders !== false;
+    next.user.reviewCard = prev.reviewCard !== false;
+    next.user.streakGuard = prev.streakGuard !== false;
+    suppress = true;
+    try {
+      window.HF.replaceState(next);
+    } finally {
+      suppress = false;
+    }
+    return true;
+  }
+
   function currentUser() {
     if (cloudSession && cloudSession.user) {
       const meta = cloudSession.user.user_metadata || {};
+      const stateName = String((window.HF && window.HF.state && window.HF.state.user && window.HF.state.user.name) || "").trim();
+      const metaName = String(meta.name || "").trim();
+      const emailName = String(cloudSession.user.email || "").split("@")[0];
       return {
         mode: "cloud",
         id: cloudSession.user.id,
         email: cloudSession.user.email || "",
-        name: meta.name || String(cloudSession.user.email || "").split("@")[0]
+        name: !isPlaceholderName(stateName) ? stateName : metaName || stateName || emailName
       };
     }
     if (localUser) {
@@ -286,8 +345,7 @@
     persistLocalSession();
     cloudSession = null;
 
-    window.HF.state.user.name = name;
-    window.HF.save();
+    startFresh(name);
     mirrorLocalState();
     setSync("idle");
     emit();
@@ -314,8 +372,8 @@
         suppress = false;
       }
     } else {
-      /* First local sign-in on this browser — adopt the account name. */
-      window.HF.state.user.name = account.name;
+      /* First local sign-in on this browser — start from a clean slate. */
+      startFresh(account.name);
     }
     window.HF.save();
     mirrorLocalState();
@@ -343,8 +401,7 @@
         localUser = null;
         persistLocalSession();
       }
-      window.HF.state.user.name = name;
-      window.HF.save();
+      startFresh(name);
       await pushState({ silent: true });
       return { needsConfirmation: false, user: currentUser() };
     }
@@ -371,13 +428,15 @@
 
   async function syncAfterSignIn() {
     const pulled = await pull({ force: true, silent: true });
+    /* A brand-new account (no cloud row yet) starts at zero progress
+       instead of inheriting the demo history. */
+    if (!pulled.error && pulled.empty && window.HF.state.demo) startFresh();
+    const renamed = alignAccountName();
     if (pulled.error) {
       setSync("error", friendlyError(pulled.error));
       return;
     }
-    if (pulled.empty) {
-      const meta = (cloudSession && cloudSession.user && cloudSession.user.user_metadata) || {};
-      if (meta.name) window.HF.state.user.name = meta.name;
+    if (pulled.empty || renamed) {
       const pushed = await pushState({ silent: true });
       if (pushed.error) return;
     }
@@ -419,6 +478,7 @@
       return { changed: true, empty: false };
     }
 
+    syncedAt = Date.now();
     setSync("synced");
     return { changed: false, empty: false };
   }
@@ -462,7 +522,14 @@
 
   async function syncOnLoad() {
     const result = await pull();
-    if (result.changed && !document.body.classList.contains("auth-body")) {
+    let seeded = false;
+    /* First load of a new account: clear the demo history before syncing. */
+    if (!result.error && result.empty && window.HF.state.demo) seeded = startFresh();
+    const renamed = alignAccountName();
+    /* No cloud row yet? Create it from this device so a first sign-in
+       always lands somewhere (and retries after the table was created). */
+    if (!result.error && (result.empty || renamed)) await pushState({ silent: true });
+    if ((result.changed || seeded || renamed) && !document.body.classList.contains("auth-body")) {
       window.location.reload();
     }
   }
@@ -571,6 +638,26 @@
     return true;
   }
 
+  /* Save a renamed profile back to the auth account so a fresh device
+     shows the new name even before the synced state arrives. */
+  function updateName(value) {
+    if (!cloudSession || !sb) return;
+    const name = String(value || "").trim();
+    if (!name) return;
+    const meta = cloudSession.user.user_metadata || {};
+    if (meta.name === name) return;
+    if (nameTimer) window.clearTimeout(nameTimer);
+    nameTimer = window.setTimeout(async () => {
+      nameTimer = null;
+      if (!cloudSession || !sb) return;
+      const result = await sb.auth.updateUser({ data: { name } });
+      if (!result.error) {
+        cloudSession.user.user_metadata = Object.assign({}, cloudSession.user.user_metadata, { name });
+        emit();
+      }
+    }, 800);
+  }
+
   function subscribe(fn) {
     statusListeners.add(fn);
     try {
@@ -598,6 +685,7 @@
     syncNow,
     resetPassword,
     updatePassword,
+    updateName,
     onAuthChange
   };
 

@@ -237,6 +237,7 @@
     const createdAt = keyOffset(-130);
     return {
       version: 1,
+      demo: true,
       user: {
         name: "Mary",
         theme: "dark",
@@ -251,6 +252,19 @@
       focus: null,
       updatedAt: Date.now()
     };
+  }
+
+  /* A brand-new account: starter habits, but no history at all, so
+     progress genuinely begins on day one. */
+  function freshState(name) {
+    const today = todayKey();
+    const next = createState();
+    next.demo = false;
+    if (name && String(name).trim()) next.user.name = String(name).trim();
+    next.habits = SEED_DEFS.map((def) => createHabit(Object.assign({}, def, { logs: {} }), today));
+    next.focus = null;
+    next.updatedAt = Date.now();
+    return next;
   }
 
   /* ------------------------- load / save ------------------------- */
@@ -599,6 +613,7 @@
     save,
     reset,
     replaceState,
+    freshState,
     exportJSON,
 
     // dates

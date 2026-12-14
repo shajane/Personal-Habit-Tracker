@@ -35,6 +35,11 @@
     HF.save();
     flashSaved();
 
+    if (window.HFCloud) {
+      HFCloud.updateName(user.name);
+      renderAccount(HFCloud.getStatus());
+    }
+
     const nameEl = document.querySelector(".side-user-meta strong");
     if (nameEl) nameEl.textContent = user.name;
     const avatar = document.querySelector(".side-user .avatar");
