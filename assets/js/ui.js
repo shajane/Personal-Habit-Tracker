@@ -326,13 +326,23 @@
   function bindModals() {
     document.addEventListener("click", (event) => {
       const target = event.target;
-      if (target.matches("[data-close]")) {
-        closeModal(target.getAttribute("data-close"));
+      if (!target || !target.closest) return;
+
+      const closer = target.closest("[data-close]");
+      if (closer) {
+        closeModal(closer.getAttribute("data-close"));
+        return;
       }
-      if (target.classList && target.classList.contains("modal")) closeModal(target);
-      if (target.matches("[data-open]")) {
+
+      if (target.classList && target.classList.contains("modal")) {
+        closeModal(target);
+        return;
+      }
+
+      const opener = target.closest("[data-open]");
+      if (opener) {
         event.preventDefault();
-        openModal(target.getAttribute("data-open"));
+        openModal(opener.getAttribute("data-open"));
       }
     });
     document.addEventListener("keydown", (event) => {
